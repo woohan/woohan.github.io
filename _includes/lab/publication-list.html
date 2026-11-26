@@ -8,6 +8,7 @@
       <div class="lab-publication-list{% if show_cat and first_publication %} lab-subpage-cat-stage lab-subpage-cat-stage--compact{% endif %}">
         {% for item in year.items %}
           <article class="lab-publication-row{% if show_cat and first_publication %} lab-publications-cat-host lab-subpage-cat-host lab-subpage-cat-host--compact{% endif %}" id="publication-{{ item.id }}">
+            {% if item.report %}<a class="lab-publication-row__overlay" href="{{ item.report | relative_url }}" aria-label="Read the report: {{ item.title }}"></a>{% endif %}
             {% if show_cat and first_publication %}{% include lab/cyber-cat.html %}{% endif %}
             <div class="lab-publication-row__content">
               <h3>{{ item.title }}</h3>
@@ -20,6 +21,7 @@
             </div>
             <img class="lab-publication-thumb" src="{{ item.image | relative_url }}" style="object-position: {{ item.image_position | default: 'center' }}" alt="Representative figure for {{ item.title }}" loading="lazy">
             <div class="lab-publication-links" aria-label="Links for {{ item.title }}">
+              {% if item.report %}<a href="{{ item.report | relative_url }}">Report</a>{% endif %}
               {% if item.links.pdf %}<a href="{{ item.links.pdf }}">PDF</a>{% endif %}
               {% if item.links.doi %}<a href="{{ item.links.doi }}">DOI</a>{% endif %}
               {% if item.links.code %}<a href="{{ item.links.code }}">Code</a>{% endif %}

@@ -10,6 +10,7 @@
     - "Spotlight (top 2.2%)"
   image: "/assets/lab/publications/slaclip-figure.png"
   image_position: "center"
+  report: "/blog/slaclip/"
   links:
     pdf: "https://openreview.net/pdf?id=48suUeYKdb"
     project: "https://github.com/ZsyRock/SlaClip"

@@ -1620,6 +1620,30 @@ html.lab-has-visited .lab-site .lab-nav a.is-active::after {
   border: 1px solid var(--lab-line);
   border-top: 3px solid var(--lab-pink);
   border-radius: 0.45rem;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lab-site .lab-publication-row:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 10px 26px rgba(18, 29, 50, 0.1);
+}
+
+/* Entrance animation must not hold its final transform, or it blocks the hover lift. */
+.lab-site .lab-subpage .lab-publication-row {
+  animation-fill-mode: backwards;
+}
+
+.lab-site .lab-publication-row__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.lab-site .lab-publication-links a {
+  position: relative;
+  z-index: 2;
 }
 
 .lab-site .lab-publication-thumb {
@@ -2719,6 +2743,10 @@ html.lab-has-visited .lab-site .lab-nav a.is-active::after {
     animation: none !important;
   }
 
+  .lab-site .lab-publication-row:hover {
+    transform: none;
+  }
+
   .lab-site .lab-subpage:has(
     .lab-news-row:target,
     .lab-publication-row:target,
@@ -3105,6 +3133,12 @@ html[data-lab-theme="dark"] .lab-site .lab-avatar--initials {
 html[data-lab-theme="dark"] .lab-site .lab-empty-state {
   background: rgba(31, 33, 37, 0.82);
   border-color: #484c52;
+}
+
+html[data-lab-theme="dark"] .lab-site .lab-publication-row:hover {
+  border-color: rgba(80, 215, 255, 0.45);
+  border-top-color: var(--lab-pink);
+  box-shadow: 0 12px 28px rgba(0, 6, 15, 0.42), 0 0 22px rgba(80, 215, 255, 0.18);
 }
 
 html[data-lab-theme="dark"] .lab-site .lab-publication-thumb {
