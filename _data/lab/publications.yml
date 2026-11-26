@@ -53,6 +53,7 @@
     - "EuroMLSys Workshop 2026"
   image: "/assets/lab/publications/privacy-utility-onion-figure.png"
   image_position: "center"
+  report: "/blog/privacy-utility-onion/"
   links:
     doi: "https://doi.org/10.1145/3805621.3807630"
 
