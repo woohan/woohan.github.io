@@ -6,28 +6,12 @@ layout: compress
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#020b15">
+    <meta name="color-scheme" content="dark">
     <meta name="description" content="{{ page.description | default: 'CyberPUNK Lab — Cybersecurity, Privacy, and UNKnown risks.' | escape }}">
     <title>{% if page.title %}{{ page.title }} · {% endif %}CyberPUNK Lab</title>
     <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
-    {% if page.lab_page == 'home' %}
-      <link rel="preload" as="image" href="{{ '/assets/lab/cyberpunk-lab-layered/01_base_clean.png' | relative_url }}" fetchpriority="high">
-    {% endif %}
     <script>
-      let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem('cyberpunkLabTheme');
-      } catch (error) {}
-      const hasSavedTheme = savedTheme === 'dark' || savedTheme === 'light';
-      const useDarkTheme = hasSavedTheme
-        ? savedTheme === 'dark'
-        : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.labTheme = useDarkTheme ? 'dark' : 'light';
-      document.documentElement.dataset.labThemeSource = hasSavedTheme ? 'manual' : 'system';
-      document.querySelector('meta[name="theme-color"]').setAttribute(
-        'content',
-        useDarkTheme ? '#141518' : '#ffffff'
-      );
       try {
         if (sessionStorage.getItem('cyberpunkLabVisited')) {
           document.documentElement.classList.add('lab-has-visited');
@@ -36,139 +20,76 @@ layout: compress
       } catch (error) {}
     </script>
     <link rel="stylesheet" href="{{ '/assets/lab/lab.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.lab_page == 'home' %}
+      <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('lab-stream');</script>
+      <link rel="stylesheet" href="{{ '/assets/lab/workshop.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+      <link rel="preload" as="image" fetchpriority="high" href="{{ '/assets/lab/previews/sky-base.webp' | relative_url }}">
+      <script src="{{ '/assets/lab/tower.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+      <script src="{{ '/assets/lab/night.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    {% else %}
+      <link rel="stylesheet" href="{{ '/assets/lab/sections.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+      <script src="{{ '/assets/lab/cyber-cat.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    {% endif %}
+    {% if page.lab_page == 'home' or page.lab_page == 'publication' %}
+      <link rel="stylesheet" href="{{ '/assets/lab/rail.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% endif %}
   </head>
-  <body class="lab-site">
+  <body class="lab-site" data-section="{{ page.lab_page }}">
     <a class="lab-skip-link" href="#lab-main">Skip to content</a>
     {% include lab/header.html %}
     <main id="lab-main">
+      {% unless page.lab_page == 'home' %}{% include lab/page-header.html %}{% endunless %}
       {{ content }}
     </main>
     <footer class="lab-footer">
       <p><strong>Cyber<span>PUNK</span> Lab</strong> · Cybersecurity · Privacy · UNKnown risks</p>
       <p>University of Southampton</p>
     </footer>
-    {% if page.lab_page == 'home' %}
-      <script src="{{ '/assets/lab/lab-home-hero.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-    {% endif %}
-    <script src="{{ '/assets/lab/cyber-cat.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     <script>
       (() => {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-        const closeDuration = 280;
-        const themeToggles = document.querySelectorAll('.lab-theme-toggle');
-        let followsSystemTheme = document.documentElement.dataset.labThemeSource !== 'manual';
-
-        const applyTheme = (theme, persist = true) => {
-          const isDark = theme === 'dark';
-          document.documentElement.dataset.labTheme = isDark ? 'dark' : 'light';
-          document.querySelector('meta[name="theme-color"]').setAttribute(
-            'content',
-            isDark ? '#141518' : '#ffffff'
-          );
-          themeToggles.forEach((toggle) => {
-            const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-            toggle.setAttribute('aria-label', label);
-            toggle.setAttribute('title', label);
-            toggle.setAttribute('aria-pressed', String(isDark));
-          });
-          if (persist) {
-            document.documentElement.dataset.labThemeSource = 'manual';
-            followsSystemTheme = false;
-            try {
-              localStorage.setItem('cyberpunkLabTheme', isDark ? 'dark' : 'light');
-            } catch (error) {}
-          }
-        };
-
-        applyTheme(document.documentElement.dataset.labTheme || 'light', false);
-        themeToggles.forEach((toggle) => {
-          toggle.addEventListener('click', () => {
-            applyTheme(document.documentElement.dataset.labTheme === 'dark' ? 'light' : 'dark');
-          });
-        });
-
-        const followSystemTheme = (event) => {
-          if (followsSystemTheme) {
-            applyTheme(event.matches ? 'dark' : 'light', false);
-          }
-        };
-
-        if (systemTheme.addEventListener) {
-          systemTheme.addEventListener('change', followSystemTheme);
-        } else {
-          systemTheme.addListener(followSystemTheme);
+        const links = document.querySelector('.lab-nav');
+        const current = links.querySelector('[aria-current]');
+        function light(link) {
+          if (!link?.offsetWidth) return;
+          const width = link.offsetWidth + 8;
+          links.style.setProperty('--offset', (link.offsetLeft - 4) + 'px');
+          links.style.setProperty('--span', width / 100);
+          links.classList.add('is-lit');
         }
-
-        window.addEventListener('storage', (event) => {
-          if (event.key !== 'cyberpunkLabTheme') return;
-          const hasManualTheme = event.newValue === 'dark' || event.newValue === 'light';
-          followsSystemTheme = !hasManualTheme;
-          document.documentElement.dataset.labThemeSource = hasManualTheme ? 'manual' : 'system';
-          applyTheme(hasManualTheme ? event.newValue : (systemTheme.matches ? 'dark' : 'light'), false);
+        function restore() {
+          light(links.querySelector('a:focus-visible, a:hover') || current);
+        }
+        for (const link of links.children) {
+          link.addEventListener('pointerenter', () => light(link));
+          link.addEventListener('focus', () => light(link));
+        }
+        links.addEventListener('pointerleave', restore);
+        links.addEventListener('focusout', event => {
+          if (!links.contains(event.relatedTarget)) restore();
         });
+        light(current);
+        if ('ResizeObserver' in window) new ResizeObserver(restore).observe(links);
+        else window.addEventListener('resize', restore);
 
-        document.querySelectorAll('.lab-mobile-nav').forEach((nav) => {
-          const summary = nav.querySelector('.lab-mobile-nav__summary');
-          const menu = nav.querySelector('.lab-mobile-nav__menu');
-          if (!summary || !menu) return;
-
-          let closeTimer;
-          let lastScrollY = window.scrollY;
-
-          const finishClose = () => {
-            window.clearTimeout(closeTimer);
+        const nav = document.querySelector('.lab-mobile-nav');
+        function dismiss(event) {
+          if (!nav.contains(event.target)) nav.open = false;
+        }
+        document.addEventListener('pointerdown', dismiss);
+        document.addEventListener('focusin', dismiss);
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && nav.open) {
             nav.open = false;
-            nav.classList.remove('is-closing');
-          };
-
-          const closeSmoothly = () => {
-            if (!nav.open || nav.classList.contains('is-closing')) return;
-            if (reduceMotion.matches) {
-              finishClose();
-              return;
-            }
-            nav.classList.add('is-closing');
-            closeTimer = window.setTimeout(finishClose, closeDuration);
-          };
-
-          summary.addEventListener('click', (event) => {
-            if (!nav.open) {
-              window.clearTimeout(closeTimer);
-              nav.classList.remove('is-closing');
-              return;
-            }
-            event.preventDefault();
-            closeSmoothly();
-          });
-
-          menu.addEventListener('animationend', (event) => {
-            if (event.animationName === 'lab-mobile-menu-fold') {
-              finishClose();
-            }
-          });
-
-          document.addEventListener('pointerdown', (event) => {
-            if (nav.open && !nav.contains(event.target)) {
-              closeSmoothly();
-            }
-          });
-
-          window.addEventListener('scroll', () => {
-            const currentScrollY = window.scrollY;
-            if (nav.open && currentScrollY > lastScrollY) {
-              closeSmoothly();
-            }
-            lastScrollY = currentScrollY;
-          }, { passive: true });
-
-          document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && nav.open) {
-              closeSmoothly();
-              summary.focus();
-            }
-          });
+            nav.querySelector('summary').focus();
+          }
         });
+        nav.querySelector('nav').addEventListener('click', () => { nav.open = false; });
+        let openedAt = 0;
+        nav.addEventListener('toggle', () => { openedAt = window.scrollY; });
+        window.addEventListener('scroll', () => {
+          if (nav.open && window.scrollY > openedAt + 12) nav.open = false;
+        }, { passive: true });
+        window.addEventListener('pageshow', () => { nav.open = false; });
       })();
     </script>
   </body>

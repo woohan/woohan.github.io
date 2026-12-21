@@ -1,0 +1,124 @@
+{% comment %}
+  Three connected sections of the waterfront. Each opening uses one
+  section. The complete elevation runs below the About text.
+{% endcomment %}
+{% assign wide = false %}
+{% if include.view == "panorama" %}{% assign wide = true %}{% endif %}
+<div class="lab-waterfront" aria-hidden="true">
+<svg viewBox="0 0 {% if wide %}1200{% else %}400{% endif %} 116" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linejoin="round">
+  {% if wide or include.view == "phd-privacy-secure-machine-learning" %}
+  <defs>
+    <g id="research-floor-plan">
+      <path d="M0 0H142V17H0Z" fill="#051320" stroke="#466679"/>
+      <path d="M5 4H135" stroke="#163b4e" stroke-width="6"/>
+      <path d="M6 5H130" stroke="#5298ab" stroke-width="1.4" stroke-dasharray="18 3 15 15 7 19 31 4"/>
+      <path d="M24 10H116" stroke="#6bbec6" stroke-width="3" stroke-dasharray="7 2 4 14 1 3 12 15" opacity=".38"/>
+      <path d="M5 7H139" stroke="#05101f" stroke-width="13" stroke-dasharray="2 11"/>
+      <path d="M2 15H142" stroke="#2a4b61" stroke-width="2"/>
+    </g>
+  </defs>
+  <g>
+    <path d="M0 104H40V91H74V82H131V116H0ZM182 116V87H310V95H338V102H400V116" fill="#061324" stroke="#315567"/>
+    <path d="M16 103V90H37V103M22 90V78M50 91V86H75M297 86V71H315V95M298 77H316M348 102V80H350V102" stroke="#173448" stroke-width="2"/>
+    <path d="M84 86V59L219 31L292 47V116H84Z" fill="#061624" stroke="#648b99"/>
+    <path d="M102 55V43L139 35V47M124 38V23M123 32H128M207 31V13M213 32V23M248 37V27H258V40" stroke="#7594a0"/>
+    <path d="M146 46V30L168 25L189 30V38Z" fill="#051422" stroke="#507386"/>
+    <circle cx="156" cy="36" r="6" stroke="#45677b" stroke-width="2.5"/>
+    <path d="M171 29V39M175 30V38M179 31V37" stroke="#285265" stroke-width="2"/>
+    <g transform="matrix(.95 -.197 0 1 84 62)">
+      <use href="#research-floor-plan" y="1"/><use href="#research-floor-plan" y="21"/><use href="#research-floor-plan" y="41"/>
+      <path d="M9 25H58M75 5H88M102 45H123" stroke="#ffe7a5" stroke-width="1.8"/>
+      <path d="M9 29H58M75 9H88M102 49H123" stroke="#d59057" stroke-width="5" opacity=".8"/>
+      <path d="M20 28H58M111 49H124" stroke="#1c2733" stroke-width="9" stroke-dasharray="2 9"/>
+      <path class="lab-night-shift" d="M87 26H128M7 6H42M49 47H64" stroke="#ffcd7b" stroke-width="4" stroke-dasharray="8 2"/>
+    </g>
+    <g transform="matrix(1 .22 0 1 219 31)">
+      <path d="M0 0H73V88H0Z" fill="#040f1c" stroke="#3a5c6c"/>
+      <path d="M5 1V79M11 1V76M62 1V74M71 1V69" stroke="#2d4659"/>
+      <path d="M16 30H59M16 63H59" stroke="#102738" stroke-width="25"/>
+      <path d="M23 20H55M23 53H55" stroke="#478395" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M22 25H54M22 58H54M22 61H54" stroke="#020812" stroke-dasharray="5 3"/>
+    </g>
+    <circle cx="207" cy="13" r="1.7" fill="#ff7758"/>
+    <path d="M0 111H65V99H96V110H163V102H224V107H319V99H332V109H400V117H0Z" fill="#040c16"/>
+    <path d="M35 100V94H76M95 101H141M226 98H312M314 98V94H323" stroke="#1e4154" stroke-width="1.6"/>
+  </g>
+  {% endif %}
+
+  {% if wide or include.view == "visiting-students-research-interns" %}
+  <g{% if wide %} transform="translate(400)"{% endif %}>
+    <defs>
+      <clipPath id="tram-opening"><path d="M0 0H400V116H0Z"/></clipPath>
+      <g id="tram-car">
+        <path d="M0 4H81L87 12V16H0Z" fill="#12293b" stroke="#7797aa"/>
+        <path d="M0 13H85M4 3H50" stroke="#b45a3d"/>
+        <path d="M4 9H75" stroke="#ffcf8c" stroke-width="4" stroke-dasharray="4 2 8 2 8 2 4 7"/>
+        <path d="M1 16H77M9 3L12 1H30L33 3" stroke="#010b13" stroke-width="2"/>
+      </g>
+      <g id="rail-pier">
+        <path d="M9 0H23L20 46H12ZM0 0H32L22 14H10Z" fill="#041323" stroke="#29485e"/>
+        <path d="M5 3H27M7 7H25M15 15V43" stroke="#122e41" stroke-width="2.5"/>
+      </g>
+    </defs>
+    <g clip-path="url(#tram-opening)">
+      <path d="M0 68L400 54M0 54Q66 67 144 49Q237 61 322 42L400 40M0 67L400 51" stroke="#0a1b2a"/>
+      <path d="M21 78V41M144 76V37M322 71V32" stroke="#061627" stroke-width="3"/>
+      <path d="M11 48H45L23 64M136 44H175L144 63M309 38H350L323 55" stroke="#0a1d2a" stroke-width="2"/>
+      <g transform="matrix(1 -.035 0 1 0 65)">
+        <g class="lab-tram">
+          <use href="#tram-car" transform="translate(145) scale(-1 1)"/>
+          <use href="#tram-car" x="146"/>
+          <path d="M222 4H232V16H222Z" fill="#10253a" stroke="#557786"/>
+          <path d="M222 13H231" stroke="#b45a3d"/>
+          <use href="#tram-car" x="233"/>
+          <path d="M309 5L316 12H309Z" fill="#081826"/>
+          <path d="M318 13L385 3V19H319Z" fill="#b8dfff" opacity=".16"/>
+          <ellipse cx="319" cy="13" rx="5" ry="1.5" fill="#cbffff"/>
+        </g>
+        <use href="#rail-pier" x="31" y="21"/><use href="#rail-pier" x="158" y="21"/><use href="#rail-pier" x="337" y="21"/>
+        <path d="M0 18H400V31H0Z" fill="#03121e"/>
+        <path d="M0 18H400M0 28H400" stroke="#4d7b8d"/>
+        <path d="M0 24H400" stroke="#2c4c60" stroke-width="6" stroke-dasharray="1 7"/>
+        <path d="M4 22H43M249 22H309M328 22H365" stroke="#e9ad68" stroke-dasharray="7 4"/>
+      </g>
+      <path d="M0 117V103H44V110H90V107H175V115H238V108H275V100H333V87H371V106H400V117" fill="#040c16"/>
+      <path d="M360 98V38H377L379 90M365 43V84M338 35H389" stroke="#0a1926" stroke-width="4"/>
+      <path d="M360 47L376 59 360 71 376 83M340 33H381M326 93H355" stroke="#326074"/>
+    </g>
+  </g>
+  {% endif %}
+
+  {% if wide %}
+    <path d="M333 104V88H363V78H391V67H408V106H436V116H333ZM780 115V60H802V67H819V78H836V115Z" fill="#040e19"/>
+    <path d="M333 104V88H363V78H391V67H408V94M780 100V60H802V67H819V78H836V96" stroke="#385365"/>
+    <path d="M366 85H392M335 93H354M783 69H797M789 81H827" stroke="#508098" stroke-width="2" stroke-dasharray="5 2"/>
+  {% endif %}
+  {% if wide or include.view == "research-collaborations" %}
+  <g{% if wide %} transform="translate(800)"{% endif %}>
+    <defs>
+      <g id="radio-telescope">
+        <path d="M-15 34L-5 5H5L15 34M-7 31L5 12M5 32L-6 11" stroke="#061424" stroke-width="4"/>
+        <path d="M-4 6L-14 32M10 26L6 14M-12 31H15" stroke="#456579"/>
+        <path d="M-15 33H15L20 51H-20Z" fill="#031320"/>
+        <g transform="rotate(29)">
+          <path d="M-48-21Q0 31 48-21Z" fill="#0d2638" stroke="#7a9aad"/>
+          <path d="M-48-21Q-29 12 0 12Q29 12 48-21Q0 26-48-21Z" fill="#030f1c" stroke="#152e43"/>
+          <path d="M-23-19Q-9 8 0 6Q11 7 27-20M0-20V6M-39-20L0-51L39-20M0-51V-22" stroke="#4d7387"/>
+          <path d="M-46-21Q0-28 46-21Q0-16-46-21Z" fill="#203f4d" stroke="#7399a9"/>
+          <path d="M-2-50V-56H2V-50Z" fill="#f7c17b"/>
+          <path class="lab-signal-waves" d="M-9-62Q0-68 9-62M-17-69Q0-79 17-69M-25-76Q0-90 25-76" stroke="#a3efff" stroke-width="1.6"/>
+        </g>
+      </g>
+    </defs>
+    <path d="M0 96H51V86H88V78H114V99H179V88H228V104H286V95H358V100H400V116H0Z" fill="#061728" stroke="#254456"/>
+    <use href="#radio-telescope" transform="translate(115 83) scale(-.52 .52)"/>
+    <use href="#radio-telescope" transform="translate(209 71)"/>
+    <use href="#radio-telescope" transform="translate(311 87) scale(.37)"/>
+    <path d="M0 116V107H67V99H151V107H179V102H248V112H272V98H360V108H400V116" fill="#040c16"/>
+    <path d="M20 107V73H27V107M24 74V49M82 98V90H143V99M284 99V92H343V99M354 103V72M351 77H367" stroke="#0e2337" stroke-width="2"/>
+    <path d="M86 104H134M285 103H343" stroke="#db9b64" stroke-width="2" stroke-dasharray="3 2 8 4 10 10"/>
+    <circle cx="24" cy="49" r="1.3" fill="#ff9864"/>
+  </g>
+  {% endif %}
+</svg>
+</div>

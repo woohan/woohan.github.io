@@ -1,0 +1,93 @@
+<section class="floor" id="{{ include.kind }}" aria-labelledby="heading-{{ include.kind }}">
+  <div class="housing">
+    <span class="mount" aria-hidden="true"></span>
+    <span class="chassis" aria-hidden="true"></span>
+    {% if include.kind == 'news' %}
+      <svg class="conduit" viewBox="0 0 84 248" aria-hidden="true">
+        <defs>
+          <path id="power-feed" d="M76 16H60Q35 16 35 42V103Q35 124 24 139L20 146Q14 155 14 180V217Q14 238 39 238H84"/>
+        </defs>
+        <use href="#power-feed" stroke="#030913" stroke-width="16" fill="none"/>
+        <use href="#power-feed" x="-3" y="-2" stroke="#183244" stroke-width="6" fill="none"/>
+        <use href="#power-feed" x="-4" y="-4" stroke="#6496b8" stroke-width="1.5" fill="none"/>
+        <path d="M70 80Q51 80 51 106V198Q51 218 79 218" fill="none" stroke="#030a13" stroke-width="7"/>
+        <path d="M21 63H47V74H21ZM3 181H26V191H3ZM57 3H73V27H57Z" fill="#0d1b2b" stroke="#010911" stroke-width="2"/>
+        <path d="M22 64H46M4 182H26M58 4H73" stroke="#8896a1" stroke-width="2"/>
+      </svg>
+    {% endif %}
+    <div class="display">
+      <span class="glass-reflection" aria-hidden="true"></span>
+      <span class="glass-light" aria-hidden="true"></span>
+      <h2 id="heading-{{ include.kind }}"><a href="{{ '/lab/' | append: include.kind | append: '/' | relative_url }}">{{ include.title }}</a></h2>
+      <div class="entries{% if include.kind == 'team' %} lab-name-list{% endif %}">
+        {% case include.kind %}
+        {% when 'news' %}
+          {% assign months = site.data.lab.news | map: 'date' | uniq | sort | reverse %}
+          {% assign latest = '' | split: ',' %}
+          {% for month in months %}
+            {% assign group = site.data.lab.news | where: 'date', month %}
+            {% assign latest = latest | concat: group %}
+            {% if latest.size >= 3 %}{% break %}{% endif %}
+          {% endfor %}
+          {% for item in latest limit:3 %}
+            <a class="lab-home-news" href="{{ item.home_url | relative_url }}">
+              <time datetime="{{ item.date }}">{{ item.date | append: '-01' | date: '%b %Y' }}</time>
+              {% assign headline = item.home_title | default: item.title | remove: '🎉' | strip | escape %}
+              {% if item.venue_short %}
+                {% assign venue = item.venue_short | escape %}
+                {% capture highlight %}<strong>{{ venue }}</strong>{% endcapture %}
+                {% assign headline = headline | replace: venue, highlight %}
+              {% endif %}
+              <span>{{ headline | replace: 'Spotlight', '<em>Spotlight</em>' }}</span>
+            </a>
+          {% endfor %}
+        {% when 'publication' %}
+          {% for item in site.data.lab.publications limit:3 %}
+            <div class="lab-home-publication">
+              <a href="{{ '/lab/publication/' | relative_url }}#publication-{{ item.id }}">
+                <b>{{ item.tags.first | default: item.venue | escape }}</b>
+                <span>{{ item.title | escape }}</span>
+              </a>
+              <div class="resources">
+                {% for tag in item.tags offset:1 %}<strong>{{ tag | escape }}</strong>{% endfor %}
+                {% if item.report %}<a href="{{ item.report | relative_url }}">Report</a>{% endif %}
+                {% for link in item.links %}{% if link[1] %}<a href="{{ link[1] | escape }}">{{ link[0] | upcase }}</a>{% endif %}{% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        {% when 'team' %}
+          {% assign team = site.data.lab.team %}
+          {% assign members = team.phd_students | concat: team.research_assistants | concat: team.collaborators | unshift: team.lead %}
+          {% for member in members %}
+            <a href="{{ '/lab/team/' | relative_url }}#person-{{ member.id }}" aria-describedby="bio-{{ member.id }}">
+              <span>{{ member.name | escape }}</span>
+              <small>{{ member.role | replace: 'PhD Started from ', 'PhD · ' | replace: 'PhD started from ', 'PhD · ' | escape }}</small>
+            </a>
+          {% endfor %}
+        {% when 'opportunities' %}
+          {% for item in site.data.lab.opportunities %}
+            <a class="lab-home-opening" href="{{ '/lab/opportunities/' | relative_url }}#opportunity-{{ item.id }}">
+              <span>{{ item.title | escape }}</span>
+              <small><em{% if item.status == 'Open' %} class="open"{% endif %}>{{ item.status | escape }}</em> · {{ item.deadline | escape }}</small>
+            </a>
+          {% endfor %}
+        {% endcase %}
+      </div>
+      <footer><a href="{{ '/lab/' | append: include.kind | append: '/' | relative_url }}">{{ include.more }} →</a></footer>
+    </div>
+    {% if include.kind == 'team' %}
+      <div class="lab-projection">
+        {% for member in members %}
+          <div class="bio lab-portrait" id="bio-{{ member.id }}">
+            {% if member.avatar %}
+              <img src="{{ member.avatar | relative_url }}" {% include lab/preview-srcset.html image=member.avatar %} alt="" loading="lazy" decoding="async" fetchpriority="low">
+            {% else %}
+              <span class="initials" aria-hidden="true">{{ member.initials }}</span>
+            {% endif %}
+            <span><b aria-hidden="true">{{ member.name | escape }}</b>{{ member.research | default: member.introduction | escape }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

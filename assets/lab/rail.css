@@ -1,0 +1,94 @@
+/* 1600 × 344. The track recedes to the left, with the eye 264 units down.
+   Its near rail cuts y=213 on the left and y=182 on the right. */
+#railway, .rail-window {overflow:hidden;background:#0b1d2e}
+.viaduct {
+  position:relative;isolation:isolate;left:50%;transform:translateX(-50%);
+  width:max(100%,640px);aspect-ratio:1600/344;container-type:inline-size;
+}
+.rail-city,.trackside,.track-plane,.span-steel {
+  position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
+}
+.rail-city {
+  inset:-9% 0;width:100%;height:118%;
+  background:
+    linear-gradient(#020c1ce6,#0f263b4d 30%,#4580a02e 65%,#010c1ba8 97%),
+    var(--sky) center 66%/cover;
+}
+.track-plane {
+  overflow:clip;transform-origin:0 76.744%;
+  transform:perspective(96cqw) rotateY(-30deg);
+}
+.viaduct .consist {
+  display:block;position:absolute;left:0;top:29.07%;width:100%;
+  transform:translate3d(-116%,0,0);
+}
+#tower #express {color:#ffd996;pointer-events:auto}
+#tower #express:is(:hover,:focus-visible,[aria-pressed=true]) {color:#fffcdc}
+#tower #express:focus-visible {outline:2px solid #91d6df}
+.rolling-stock {display:block;width:100%;overflow:visible}
+.consist::before,.consist::after {position:absolute;content:"";pointer-events:none}
+.consist::before {
+  inset:-50% -8% -28%;
+  background:radial-gradient(ellipse 8% 30% at 93% 66%,#95cfee55,transparent),
+    radial-gradient(ellipse 55% 31% at 48% 54%,#f28e2829,transparent);
+  opacity:.45;transition:opacity .32s;
+}
+#express:is(:hover,:focus-visible,[aria-pressed=true])::before {opacity:1}
+#saloon stop {transition:stop-color .24s}
+#express[aria-pressed=true] .reading-light {stop-color:#ffdf9d}
+#express[aria-pressed=true] .seat-light {stop-color:#d48251}
+.consist::after {
+  left:-6%;width:136%;top:88%;height:32%;
+  background:radial-gradient(ellipse 12% 14% at 81% 36%,#e6ffff,transparent),
+    radial-gradient(ellipse 17% 36% at 82% 42%,#8fcffc88,transparent),
+    radial-gradient(ellipse 44% 28% at 42% 63%,#f3a86e5c,transparent),
+    radial-gradient(ellipse 6% 29% at 4% 57%,#ff4b2e8c,transparent);
+}
+/* These pools of light belong to the bridge. Passing coaches move through
+   them, then behind the foreground rivets, the signal and the walkway. */
+.viaduct::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  /* Preserve the white emitter and lit windows in the bridge shadow. */
+  mix-blend-mode:overlay;
+  background:
+    radial-gradient(ellipse 11% 56% at 12.5% 6%,#99deff40,transparent),
+    radial-gradient(ellipse 13% 59% at 67% 9%,#93d8ff42,transparent),
+    linear-gradient(98deg,#01071475 4%,transparent 12% 22%,#020c1875 30%,transparent 38%,
+      #020a1685 54%,#030b186e 57%,transparent 63% 73%,#01071696 82%,transparent 93%),
+    linear-gradient(180deg,#010914c2,transparent 36%,transparent 61%,#01081552);
+}
+.span-steel {z-index:1}
+.pier-light {
+  position:absolute;z-index:2;pointer-events:none;left:5.35%;width:5%;top:29%;
+  height:42%;opacity:0;
+  background:radial-gradient(ellipse 4% 49% at 10% 50%,#ecffff,transparent),
+    radial-gradient(ellipse 19% 52% at 10% 50%,#bcf3ff8c,transparent),
+    radial-gradient(ellipse 50% 50% at 20% 50%,#88cefb52,transparent);
+}
+.pier-light + .pier-light {left:83.16%;width:8%;top:21%}
+#tower .rail-signal {
+  position:absolute;z-index:2;width:4.125%;left:27%;bottom:16.5%;
+}
+.rail-signal .signal-stop {fill:#f8664a;filter:drop-shadow(0 0 8px #ff3616)}
+.rail-signal:is(:hover,:focus-visible) .signal-go {fill:#ffbd64}
+#tower .rail-signal[aria-disabled=true] {cursor:default}
+.rail-signal[aria-disabled=true] .signal-stop {fill:#571f20;filter:none}
+.rail-signal[aria-disabled=true] .signal-go {fill:#9bfde3;filter:drop-shadow(0 0 9px #67fcee)}
+.rail-signal::before {content:"";position:absolute;inset:0 -9px}
+@media(max-width:520px){
+  #tower .rail-signal {width:6%;bottom:13%;left:31%}
+}
+.rail-window {--sky:url(previews/harbour.webp);container-type:size}
+@media(max-width:760px){
+  .rail-window {--sky:url(previews/harbour-small.webp)}
+}
+.rail-window .viaduct {width:max(100%,465.12cqh);top:50%;transform:translate(-50%,-50%)}
+.lab-passing-train {color:#ffd997;animation:passing 21s linear -3s infinite}
+@keyframes passing {
+  from {transform:translate3d(-116%,0,0)}
+  42%,to {transform:translate3d(75%,0,0)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .viaduct .consist {transform:translateX(-40%)}
+  .rail-signal {display:none}
+}

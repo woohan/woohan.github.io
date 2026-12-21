@@ -1,0 +1,147 @@
+{% if include.in_window %}
+<div class="lab-view rail-window">
+{% else %}
+<div id="railway">
+{% endif %}
+  <div class="viaduct">
+    <div class="rail-city" aria-hidden="true"></div>
+    <svg class="trackside" viewBox="0 0 1600 344" aria-hidden="true">
+      <defs>
+        <linearGradient id="girder" x2="0" y2="1">
+          <stop stop-color="#42627b"/><stop offset=".04" stop-color="#1e384e"/>
+          <stop offset=".09" stop-color="#0b1f31"/><stop offset=".32" stop-color="#010913"/>
+          <stop offset=".76" stop-color="#14283a"/><stop offset="1" stop-color="#081422"/>
+        </linearGradient>
+        <linearGradient id="soffit" x2="0" y2="1">
+          <stop stop-color="#030c18"/><stop offset=".32" stop-color="#0b192a"/>
+          <stop offset=".92" stop-color="#142b40"/><stop offset="1" stop-color="#3d5d75"/>
+        </linearGradient>
+        <linearGradient id="joint" x2=".75" y2="1">
+          <stop stop-color="#314453"/><stop offset=".07" stop-color="#142330"/>
+          <stop offset=".45" stop-color="#05101e"/><stop offset=".88" stop-color="#102133"/>
+          <stop offset="1" stop-color="#162d40"/>
+        </linearGradient>
+        <linearGradient id="post-side">
+          <stop stop-color="#244355"/><stop offset=".12" stop-color="#061221"/>
+          <stop offset=".25" stop-color="#0a1c2e"/><stop offset=".3" stop-color="#030a13"/>
+          <stop offset=".9" stop-color="#0a1929"/><stop offset="1" stop-color="#31495c"/>
+        </linearGradient>
+        <g id="line-mast">
+          <path d="M-6 0H6L11 231H-10Z" fill="#0c2032"/>
+          <path d="M-5 0L-10 218M7 0L11 220" stroke="#385169" stroke-width="1.6"/>
+          <path d="M-35 27H78L80 33H-35ZM-15 46H16V59H-15Z" fill="#0b1927"/>
+          <path d="M-4 87L56 31M26 31L-4 6M54 30V51" stroke="#102336" stroke-width="3" fill="none"/>
+          <path d="M47 42H61M47 46H61M47 50H61M-15 71H15M-15 78H15" stroke="#112335" stroke-width="2.5"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="#0b1826">
+        <path d="M-20 57Q69 89 176 62Q362 113 582 53Q819 91 1016 47Q1321 66 1620 25" stroke-width="2"/>
+        <path d="M-10 77L1634 39M-10 82L1634 44" stroke-width="1.5"/>
+        <path d="M-10 94L403 65L810 59L1600 28" opacity=".69"/>
+      </g>
+      <use href="#line-mast" transform="translate(126 13) scale(.9)"/>
+      <use href="#line-mast" transform="translate(528 0)"/>
+      <use href="#line-mast" transform="translate(966 -14) scale(1.15)"/>
+      <use href="#line-mast" transform="translate(1490 -39) scale(1.2)"/>
+      <path d="M0 213L1600 182V284L0 277Z" fill="#061421"/>
+      <path d="M0 212L1600 181" stroke="#0b1826" stroke-width="7"/>
+      <path d="M0 212L1600 181" stroke="#95b8c7" stroke-width="1.7"/>
+      <path d="M0 218L1600 191" stroke="#47617b" stroke-width="2.6"/>
+      <path d="M0 224L1600 199V270L0 266Z" fill="url(#girder)"/>
+    </svg>
+    <div class="track-plane">
+      {% if include.in_window %}
+      <div class="lab-passing-train consist">
+        {% include lab/train.html %}
+      </div>
+      {% else %}
+      <button id="express" class="consist" aria-label="Illuminate train windows" aria-pressed="false" tabindex="-1">
+        {% include lab/train.html %}
+      </button>
+      {% endif %}
+    </div>
+    <svg class="span-steel" viewBox="0 0 1600 344" aria-hidden="true">
+      <defs>
+        <pattern id="footwalk" width="88" height="46" patternUnits="userSpaceOnUse">
+          <path d="M0 0H88V43H0Z" fill="#0b1926"/>
+          <path d="M2 0L40 44H54L15 0ZM54 44L88 3V0H78L42 44Z" fill="url(#soffit)"/>
+          <path d="M0 9V38M4 11L29 38M82 9L63 31" stroke="#2f4658" stroke-width="1.2"/>
+        </pattern>
+        <pattern id="handrail" width="99" height="100" patternUnits="userSpaceOnUse">
+          <path d="M1 1H100M1 18H100M1 31H100" stroke="#0a1623" stroke-width="3"/>
+          <path d="M1 0H100" stroke="#50718a" stroke-width="2"/>
+          <path d="M0 0V53H6V0" fill="#09131e"/>
+          <path d="M1 0V48" stroke="#385165"/>
+        </pattern>
+        <g id="support">
+          <path d="M-25 0H14L30 349H-40Z" fill="url(#post-side)"/>
+          <path d="M-24 0L-36 348M13 0L26 348" stroke="#263d4c" stroke-width="5"/>
+          <path d="M-6 2L-5 349" stroke="#050e19" stroke-width="12"/>
+          <path d="M-30 96L-115 0H-87L-13 68ZM5 126L137 0H169L14 153Z" fill="#040e19"/>
+          <path d="M-25 96L-112 0M15 149L169 0M-97 0L-35 68" fill="none" stroke="#31495a" stroke-width="3"/>
+          <path d="M-36 55H22V157H-36Z" fill="url(#joint)" stroke="#020913" stroke-width="3"/>
+          <path d="M-34 155V56H20M20 75V148" stroke="#2b3f50" stroke-width="1.5" fill="none"/>
+          <path d="M-28 63V148M13 63V148" stroke="#020813" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>
+          <path d="M-28 61V146M13 61V146" stroke="#344d61" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 14"/>
+          <path d="M-19 60V154M7 78L7 155M-16 65V91" stroke="#537a96" opacity=".23"/>
+          <path d="M-26 91H12V97H-26Z" fill="#040c14"/>
+          <path d="M-19 92H6" stroke="#a17b42" stroke-width="3" stroke-dasharray="10 3 2 3 5 1"/>
+          <path d="M-33 178H24V191H-33ZM-40 251H35V282H-40Z" fill="#030b14"/>
+          <path d="M-39 246H35M-43 280H39" stroke="#233345" stroke-width="5"/>
+          <path d="M-33 178H24M-39 245H35M-39 278H35" stroke="#425971" stroke-width="1.4"/>
+          <path d="M-30 258H26M-30 271H26" stroke="#334355" stroke-width="3" stroke-dasharray="4 13"/>
+        </g>
+      </defs>
+      <path d="M0 222L1600 197V204L0 227Z" fill="#06111e"/>
+      <path d="M0 222L1600 197" stroke="#60889b" stroke-width="1.5"/>
+      <g transform="matrix(1 -.015 0 1 0 232)">
+        <path fill="url(#footwalk)" d="M0 0H1600V46H0Z"/>
+        <path d="M0 0H1600M0 45H1600" stroke="#030c16" stroke-width="8"/>
+        <path d="M0 -4H1600M0 44H1600" stroke="#293e4d" stroke-width="2"/>
+      </g>
+      <path d="M0 285L1600 252V344H0Z" fill="#020913"/>
+      <path d="M0 298L1600 310M0 315L1600 332" stroke="#112436" stroke-width="6"/>
+      <path d="M0 298L1600 310M0 315L1600 332" stroke="#34495a"/>
+      <g transform="matrix(1 .009 0 1 0 240)">
+        <path d="M0 0H1600V50H0Z" fill="url(#handrail)"/>
+        <path d="M0 45H1600V59H0Z" fill="url(#soffit)"/>
+        <path d="M0 47H1600" stroke="#42617a" stroke-width="1.5"/>
+      </g>
+      <use href="#support" transform="translate(117 0) scale(.87 1)"/>
+      <use href="#support" transform="translate(1370 0) scale(-1.38 1)"/>
+      <path d="M0 0H1600V43L0 21Z" fill="url(#girder)"/>
+      <path d="M0 24L1600 45" stroke="#05101b" stroke-width="6"/>
+      <path d="M0 13L1600 26" stroke="#182c3c" stroke-width="5" stroke-dasharray="165 6"/>
+      <path d="M152 22L241 24M997 35L1147 37" stroke="#030912" stroke-width="12"/>
+      <path d="M160 24L234 26M1005 37L1138 39" stroke="#4b6e83" stroke-width="5"/>
+      <path d="M163 25L231 27M1008 38L1135 40" stroke="#b1d5e4" stroke-width="2"/>
+      <path d="M0 0H1600M0 342H1600" stroke="#40657b" stroke-width="3"/>
+      <path d="M0 337H1600" stroke="#0f2132" stroke-width="8"/>
+      <g stroke="#07101a" fill="none">
+        <path d="M-90 74Q118 17 331 48T776 32M842 31Q1176 94 1380 35T1620 94" stroke-width="4"/>
+        <path d="M-20 54Q147 9 390 44T796 29M847 32Q1120 105 1377 35T1606 86" stroke-width="1.8"/>
+        <path d="M-80 245Q245 388 643 286M1356 237Q1181 312 830 299" stroke-width="5"/>
+      </g>
+      <path d="M1464 302V87H1498V302ZM1450 137H1506V156H1450ZM1443 239H1510V272H1443Z" fill="#04101b"/>
+      <path d="M1467 94V296M1471 96V298" stroke="#304255" stroke-width="1.5"/>
+      <path d="M1457 102H1503V128H1457Z" fill="#112336" stroke="#020811" stroke-width="4"/>
+      <path d="M1461 106H1499M1461 112H1499M1461 118H1499" stroke="#020c18" stroke-width="3"/>
+    </svg>
+    {% unless include.in_window %}
+    <span class="pier-light" aria-hidden="true"></span>
+    <span class="pier-light" aria-hidden="true"></span>
+    <button type="button" class="rail-signal" aria-label="Call a train" title="Call a train">
+      <svg viewBox="0 0 66 198" aria-hidden="true">
+        <path d="M25 59H40V198H25Z" fill="#030b15"/>
+        <path d="M27 77V195" stroke="#41586b" stroke-width="2"/>
+        <path d="M21 102H44V123H21ZM17 163H49V196H17Z" fill="#0f1c28" stroke="#030b13" stroke-width="3"/>
+        <path d="M23 110H42M21 168H46" stroke="#686753" stroke-width="3" stroke-dasharray="5 4"/>
+        <rect x="12" y="4" width="41" height="83" rx="16" fill="#0e2133" stroke="#020910" stroke-width="5"/>
+        <path d="M15 39L6 25L10 17H49L55 24L49 39ZM15 76L5 62L9 53H49L55 61L49 76Z" fill="#020813"/>
+        <circle cx="32" cy="31" r="10" fill="#4e2221" class="signal-stop"/>
+        <circle cx="32" cy="66" r="10" fill="#253940" class="signal-go"/>
+      </svg>
+    </button>
+    {% endunless %}
+  </div>
+</div>

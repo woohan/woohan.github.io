@@ -1,0 +1,5 @@
+{%- comment -%}Optional WebP companion. New content continues to work with the original src alone.{%- endcomment -%}
+{%- assign filename = include.image | split: '/' | last -%}
+{%- assign small_path = '/assets/lab/previews/' | append: filename | append: '.webp' -%}
+{%- assign small_file = site.static_files | where: "path", small_path | first -%}
+{%- if small_file -%}srcset="{{ small_path | relative_url | escape }} 1x"{%- endif -%}

@@ -4,15 +4,15 @@ title: Opportunities
 permalink: /lab/opportunities/
 lab_page: opportunities
 description: "PhD, visiting, internship, and collaboration opportunities at CyberPUNK Lab."
+subtitle: "Work with us on secure, private, and dependable AI systems."
 ---
 
-<div class="lab-subpage">
-  {% include lab/page-header.html icon="/assets/lab/icons/opportunities.svg" description="Work with us on secure, private, and dependable AI systems." %}
+<div id="lab-content" class="lab-subpage">
 
-  <section class="lab-opportunity-grid lab-subpage-cat-stage" aria-label="Current opportunities">
+  <section class="lab-opportunity-grid" aria-label="Current opportunities">
     {% for item in site.data.lab.opportunities %}
-      <article class="lab-opportunity-card{% if forloop.first %} lab-publications-cat-host lab-subpage-cat-host{% endif %}" id="opportunity-{{ item.id }}">
-        {% if forloop.first %}{% include lab/cyber-cat.html %}{% endif %}
+      <article class="lab-opportunity-card" id="opportunity-{{ item.id }}">
+        {% include lab/harbour.html view=item.id %}
         <div class="lab-opportunity-card__topline">
           <span>{{ item.type }}</span>
           <strong>{{ item.status }}</strong>

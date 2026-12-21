@@ -1,0 +1,50 @@
+<svg class="lab-blueprint" viewBox="0 0 386 228" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+  <defs>
+    <pattern id="draft-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 18V0H18" stroke-opacity=".15"/>
+    </pattern>
+    <g id="draft-fan">
+      <path d="M0 0H36V36H0Z"/>
+      <circle cx="18" cy="18" r="15"/>
+      <circle cx="18" cy="18" r="11" stroke-dasharray="1 2.46" stroke-width="6"/>
+      <circle cx="18" cy="18" r="4"/>
+    </g>
+    <g id="draft-level">
+      <path d="M0 0H180V57H0ZM0 6H180M0 51H180M0 54H180"/>
+      <path d="M9 6V51M29 6V51M49 6V51M69 6V51M89 6V51M109 6V51M129 6V51M149 6V51M169 6V51"/>
+      <path d="M9 16H169M9 45H169" stroke-opacity=".46"/>
+    </g>
+    <g id="draft-vents">
+      <path d="M0 0H35V46H0ZM5 3V43M30 3V43"/>
+      <path d="M17 4V43" stroke-width="22" stroke-dasharray="1 3"/>
+    </g>
+  </defs>
+  <path d="M0 0H386V228H0Z" stroke="none" fill="url(#draft-grid)"/>
+  <g stroke-opacity=".5">
+    <path d="M12 228V102H37V89H54V134H66V60H96V112M278 78V37H299V24H325V54H339V86M360 100V59H386"/>
+    <path d="M81 60V20M78 60V40M320 24V6M368 59V37M17 102V67"/>
+    <path d="M18 137L275 65 403 102M256 8V212M40 139H368" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="matrix(1 -.28 0 1 76 121)">
+    <path d="M18 0V-24H96V-35H112M111 0V-43H168V0M23 -24V-45M35 -24V-67M36 -43H46M103 -35V-52"/>
+    <use href="#draft-fan" x="102" y="-36"/>
+    <use href="#draft-fan" x="138" y="-36"/>
+    <path d="M-6 0H184V33H-6ZM-6 4H184M-6 29H184"/>
+    <use href="#draft-level" y="33"/>
+    <use href="#draft-level" y="90"/>
+    <path d="M-14 44H-5V91H-17V142M-16 46H-7V89H-19V142"/>
+    <g class="lab-draft-light" stroke="none" fill="currentColor">
+      <circle cx="35" cy="-67" r="2.5"/>
+      <text x="14" y="23" font-size="19" font-weight="750" textLength="149" lengthAdjust="spacingAndGlyphs">CyberPUNK Lab</text>
+      <path d="M31 51H47V76H31ZM51 51H67V76H51ZM111 51H127V76H111ZM91 108H107V133H91ZM151 108H167V133H151Z" opacity=".38"/>
+      <path d="M29 45H69M109 45H129M89 102H109M149 102H169" stroke="currentColor" stroke-width="2"/>
+    </g>
+  </g>
+  <g transform="matrix(1 .28 0 1 256 70.6)">
+    <path d="M4 0H142M4 33H142M0 90H142M0 147H142M0 33V169M19 0V-40H62V0M62 -28H93V0M49 -40V-57"/>
+    <path d="M12 5V27M17 5V27M22 5V27M27 5V27M32 5V27M37 5V27M8 33V147M53 33V147M98 33V147"/>
+    <use href="#draft-vents" x="13" y="38"/>
+    <use href="#draft-vents" x="58" y="38"/>
+    <use href="#draft-vents" x="58" y="95"/>
+  </g>
+</svg>

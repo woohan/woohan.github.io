@@ -1,0 +1,38 @@
+  <g id="ear-left">
+    <path d="M-57 -7Q-77 -64 -64 -92Q-54 -91 -15 -43Z" fill="#110e13" stroke="#f9ad4b" stroke-width="3"/>
+    <path d="M-58 -26L-63 -82 -31 -46 -48 -53 -41 -46 -54 -50Z" fill="#79412c"/>
+    <path d="M-55 -48L-64 -72 -53 -62 -58 -73 -38 -50Z" fill="#482820"/>
+  </g>
+  <g id="ear-right">
+    <path d="M15 -43Q43 -79 67 -84Q72 -50 53 -3Z" fill="#081520" stroke="#4495bc" stroke-width="2.5"/>
+    <path d="M34 -47L62 -73 54 -29 51 -46 45 -39 45 -49Z" fill="#39202a"/>
+    <path class="neon-rim" opacity="0" d="M26 -55Q50 -82 67 -84Q70 -56 59 -27L63 -77Q47 -75 26 -55" fill="#8be9f9"/>
+  </g>
+  <path d="M-62 -7Q-61 -59 -9 -54L-16 -58 4 -54 1 -58Q57 -53 61 -15L67 10 60 7 67 20 55 18 58 25 37 35 40 38 18 45Q-3 55 -23 43L-47 34 -42 32 -63 23 -57 20 -68 18 -60 9 -66 9Z" stroke="url(#rim)" stroke-width="2.6" fill="url(#fur)"/>
+  <path d="M-60 -21L-47 -36 -53 -21 -41 -28 -58 -4 -54 9 -48 8 -57 21 -64 16 -60 6 -64 9Z" fill="#b46a32"/>
+  <path d="M-60 -3L-58 9 -63 17 -54 14 -55 23 -44 29 -52 28 -66 18 -61 8 -65 10Z" fill="#ffd387"/>
+  <path d="M14 -49Q50 -42 57 -18L43 -27 48 -19 25 -32 35 -31ZM54 -6L53 7 43 20 55 15 42 29 61 19 58 13 64 15Z" fill="#14324a"/>
+  <path d="M-37 -31L-13 -18 -8 -5 -16 -11 -15 -3 -30 -22 -46 -25ZM17 -15L34 -31 49 -30 30 -23 15 -5 17 -13 9 -7Z" fill="#151e2c"/>
+  <g id="face">
+  {% for i in (0..1) %}
+  <g transform="translate({{ i | times: 55 | minus: 28 }} 1) rotate({% if i == 0 %}8{% else %}-8{% endif %})">
+    <clipPath id="eye-{{ i }}"><path class="lids" d="M-16 0Q0 -27 16 0Q0 29 -16 0"/></clipPath>
+    <path d="M-16 0Q0 9 16 0" fill="none" stroke="#685343" stroke-width="1.4"/>
+    <g clip-path="url(#eye-{{ i }})">
+      <ellipse rx="16" ry="16" fill="url(#iris)"/>
+      <g class="gaze"><ellipse class="pupil" rx="8" ry="14" fill="#060c14"/></g>
+      <circle cx="-5" cy="-7" r="2.6" fill="#fff9e6"/><circle cx="8" cy="6" r="1.2" fill="#ffcc80"/>
+      <path class="neon-rim" opacity="0" d="M4 -5L11 -7 10 -4 5 -3Z" fill="#dbffff"/>
+    </g>
+  </g>
+  {% endfor %}
+  <path d="M-5 15Q0 13 5 15L0 20Z" fill="#a77865"/>
+  <g class="yawn" transform="translate(0 24) scale(1 0)">
+    <path d="M-10 1Q0 -2 10 1Q9 20 0 20Q-9 20 -10 1" fill="#200f1d" stroke="#6a4350" stroke-width="1.1"/>
+    <path d="M-7 13Q-4 8 0 11Q4 8 7 13Q1 25 -7 13" fill="#c57878"/>
+    <path d="M-9 1H-5L-7 6ZM5 1H9L7 6Z" fill="#f7d6bc"/>
+  </g>
+  <path id="tongue" transform="scale(0)" d="M-5 24Q-6 44 2 39Q7 36 5 24" fill="#c47676"/>
+  <path d="M0 20V25L-10 28M0 25L10 28" fill="none" stroke="#394351" stroke-width="1.4"/>
+  <path stroke="#bedde3" opacity=".45" fill="none" stroke-width="1.1" d="M-31 17Q-67 6 -92 12M-32 21Q-65 17 -96 27M-31 25Q-61 27 -85 40M31 17Q67 6 92 12M32 21Q65 17 96 27M31 25Q61 27 85 40"/>
+</g>

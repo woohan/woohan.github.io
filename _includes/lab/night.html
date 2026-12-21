@@ -1,0 +1,82 @@
+<section class="night" id="roof" aria-label="CyberPUNK Lab at midnight">
+<h1 class="lab-hero__sr-title">CyberPUNK Lab</h1>
+<div class="sky">
+<div class="horizon" aria-hidden="true"><div id="district"></div></div>
+<svg id="midnight" viewBox="0 0 1728 910" xmlns="http://www.w3.org/2000/svg" aria-label="A black cat watches the moonlit city outside CyberPUNK Lab">
+<defs>
+  <clipPath id="rooftop-edge"><path d="M0 0H1728V123L930 350V820H0Z"/></clipPath>
+  <filter id="mist"><feGaussianBlur stdDeviation="9"/></filter>
+  <path id="wisp" d="M0 20Q90 18 136 7T235 1Q292 -19 347 -7T450 4Q500 17 680 18L438 24L264 18L140 24Z"/>
+  <radialGradient id="drone-lens">
+    <stop stop-color="#e3ffff"/><stop offset=".16" stop-color="#85fcff"/><stop offset="1" stop-color="#00caff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moonlight">
+    <stop stop-color="#dcfeff" stop-opacity=".3"/><stop offset="1" stop-color="#6acfff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="far-lights">
+<g fill="#fdb261" pointer-events="none">
+  <path class="light" d="M120 285h4v2h-4zm6 0h4v2h-4z"/>
+  <path class="light" d="M668 218h4v2h-4zm6 0h3v2h-3z"/>
+  <path class="light" d="M886 256h4v2h-4zm6 0h3v2h-3z"/>
+</g>
+<g fill="#ff6954" pointer-events="none">
+  <circle class="beacon" cx="674" cy="87" r="2.1"/>
+  <circle class="beacon" cx="577" cy="166" r="1.55"/><circle class="beacon" cx="39" cy="100" r="2"/>
+</g>
+<g id="moon" role="button" tabindex="0" aria-label="Part the clouds"><circle r="85" fill="url(#moonlight)" opacity="0"/></g>
+</g>
+<circle class="beacon" cx="1135" cy="101" r="3" fill="#ff6954" pointer-events="none"/>
+<g data-depth="6" clip-path="url(#rooftop-edge)" pointer-events="none">
+<g id="airliner" fill="#172c42"><path d="M-87 -4L-66 1 -9 -3 -35 -21 -21 -21 20 -4 58 -3 73 1 48 5 -57 5 -74 4Z"/><circle cx="-65" r="2" fill="#ff6552"/></g>
+<g id="haze">
+  <g fill="#031729" filter="url(#mist)" opacity=".55"><use class="cloud" href="#wisp" opacity=".5"/><use class="cloud" href="#wisp" opacity=".65"/><use class="cloud" href="#wisp" opacity=".9"/></g>
+  <path class="fog" filter="url(#mist)" fill="#52bdea" opacity=".1"/>
+</g></g>
+<g id="drone" tabindex="0" role="button" aria-label="Redirect drone" fill="#0b192c">
+  <rect x="-50" y="-20" width="100" height="44" fill="transparent"/>
+  <g stroke="#031122" stroke-width="4">
+    <path d="M-36 -9V-3L-8 5H8L36 -3V-9"/>
+    <path class="prop" d="M-54 -10H-14"/><path class="prop" d="M14 -10H54"/>
+  </g>
+  <path d="M-25 -2L-16 -9 16 -9 24 -2 14 9 9 9 6 16H-6L-10 9H-15Z" fill="#061423"/>
+  <path d="M-22 -3L-16 -9H16L20 -5H-9Z" fill="#26465a"/>
+  <path d="M-16 -2H16L12 4H-12Z" fill="#0e2d41"/>
+  <path d="M-18 7L-24 15H-15M18 7L24 15H15" fill="none" stroke="#021120" stroke-width="2.5"/>
+  <ellipse cy="11" rx="16" ry="10" fill="url(#drone-lens)"/>
+  <path d="M-5 8H5" stroke="#bdffff" stroke-width="2"/>
+  <circle class="beacon" cx="-36" cy="-4" r="2.3" fill="#ff4330"/><circle cx="36" cy="-4" r="2" fill="#9efff1"/>
+</g>
+  <g id="steam" filter="url(#mist)" pointer-events="none" fill="#aac5cf"><use href="#wisp"/><use href="#wisp"/><use href="#wisp"/></g>
+
+{% include lab/vents.html %}
+<g transform="translate(1062 212)" fill="#051422">
+  <path d="M-12 16L-6 -8H1L5 12Z"/><path d="M-11 16L-6 -8" stroke="#27526a" stroke-width="2"/>
+  <path d="M-19 17L9 8" stroke="#031020" stroke-width="4"/>
+  <g id="radar">
+    <path d="M-48 -28Q-38 21 6 2L0 -4Z"/>
+    <path d="M-48 -28Q-46 -7 -26 2M-28 -18L-14 -39L-5 -6" stroke="#274c68" stroke-width="2" fill="none"/>
+    <path d="M-47 -28L4 0" stroke="#467493" stroke-width="1.4"/>
+    <circle cx="-14" cy="-39" r="2.4" class="beacon" fill="#ff5743"/>
+  </g>
+</g>
+<g pointer-events="none" filter="url(#mist)" fill="#4ceaff">
+  <ellipse class="pane" cx="1272" cy="682" rx="44" ry="25"/>
+  <ellipse class="pane" cx="1430" cy="680" rx="40" ry="32"/>
+  <ellipse class="pane" cx="1506" cy="472" rx="55" ry="43" fill="#ffa254"/>
+</g>
+</svg>
+<svg class="fascia" viewBox="864 72 864 455" xmlns="http://www.w3.org/2000/svg">
+  {% include lab/sign.html %}
+</svg>
+</div>
+<button class="office" aria-label="Brighten the laboratory lights" aria-pressed="false">
+  <span class="lamp"></span>
+  <span class="reader">{% include lab/person.html pose="tablet" %}</span>
+  <span class="writer">{% include lab/person.html pose="desk" %}</span>
+</button>
+{% include lab/board.html kind="news" title="News" more="All news" %}
+<svg class="foreground" viewBox="-145 -115 450 350" xmlns="http://www.w3.org/2000/svg">
+  {% include lab/rooftop-cat.html %}
+</svg>
+</section>

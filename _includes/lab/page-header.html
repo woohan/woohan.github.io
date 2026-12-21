@@ -1,4 +1,86 @@
 <header class="lab-page-heading">
-  {% if include.icon %}<img class="lab-page-heading__icon" src="{{ include.icon | relative_url }}" alt="">{% endif %}
-  {% if include.description %}<p>{{ include.description }}</p>{% endif %}
+  <div class="lab-panorama" aria-hidden="true">
+    {% case page.lab_page %}
+    {% when 'news' %}
+      <svg class="lab-view" viewBox="0 39 925 304" preserveAspectRatio="xMidYMid slice">
+        <image href="{{ '/assets/lab/previews/harbour.webp' | relative_url }}" width="1200" height="820" decoding="async"/>
+        <g class="lab-flight">
+          <path d="M-108 4L-9 1" stroke="#a3cdec" stroke-width="1.4" opacity=".23"/>
+          <path d="M-14-4L-8-1H9L15 1L10 2H1L-6 5H-9L-5 2H-13Z" fill="#071528"/>
+          <path d="M-10-1H10" stroke="#618aa4"/>
+          <circle cx="-12" r="1.15" fill="#ff735d"/><circle cx="14" cy="1" r="1.2" fill="#ffe4ac"/>
+        </g>
+        <g class="lab-beacons" fill="#ff7969">
+          <circle cx="674" cy="87" r="2"/><circle cx="577" cy="166" r="1.6"/>
+          <circle cx="39" cy="100" r="2"/>
+        </g>
+      </svg>
+    {% when 'team' %}
+      <svg class="lab-view" viewBox="96 960 824 255" preserveAspectRatio="xMidYMid slice">
+        <image href="{{ '/assets/lab/previews/facade-lower.webp' | relative_url }}" y="726" width="971" height="893" decoding="async"/>
+        <radialGradient id="monitor-light">
+          <stop stop-color="#87f6ff" stop-opacity=".46"/><stop offset="1" stop-color="#26cdff" stop-opacity="0"/>
+        </radialGradient>
+        <g class="lab-office-light" fill="url(#monitor-light)">
+          <ellipse cx="567" cy="1151" rx="85" ry="41"/>
+          <ellipse cx="693" cy="1134" rx="82" ry="57"/>
+        </g>
+        <g transform="translate(488 1064) scale(.88)">{% include lab/person.html pose="tablet" in_window=true %}</g>
+        <g transform="translate(765 1079) scale(-.84 .84)">{% include lab/person.html pose="desk" in_window=true %}</g>
+        <path d="M507 967H552L457 1210H415ZM565 967H568L477 1210H473ZM774 967H804L706 1210H684Z" fill="#a5cfe8" opacity=".047"/>
+      </svg>
+    {% when 'publication' %}
+      {% include lab/rail.html in_window=true %}
+    {% when 'opportunities' %}
+      <svg class="lab-view" viewBox="142 152 1730 546" preserveAspectRatio="xMidYMid slice">
+        <image href="{{ '/assets/lab/previews/lobby.webp' | relative_url }}" x="142" y="152" width="1730" height="546"/>
+        <radialGradient id="doorway">
+          <stop stop-color="#ffa54c" stop-opacity=".36"/><stop offset="1" stop-color="#ff9522" stop-opacity="0"/>
+        </radialGradient>
+        <g class="lab-lobby-light" fill="url(#doorway)">
+          <ellipse cx="1276" cy="574" rx="260" ry="136"/>
+          <ellipse cx="1276" cy="641" rx="104" ry="22"/>
+          <path d="M1238 654H1313M1249 659H1291M1268 669H1310M1248 675H1286" opacity=".66" stroke="#ffbb6a" stroke-width="2"/>
+        </g>
+      </svg>
+    {% when 'about' %}
+      <svg class="lab-view" viewBox="440 68 1288 482" preserveAspectRatio="xMaxYMid slice">
+        <clipPath id="studio-profile">
+          <path d="M930 353L981 338 1022 240 1210 175 1210 110 1328 58 1410 81 1543 73 1553 84 1559 75 1673 69 1688 89 1729 74V820H930Z"/>
+        </clipPath>
+        <image href="{{ '/assets/lab/previews/harbour.webp' | relative_url }}" width="1200" height="820" decoding="async"/>
+        <image href="{{ '/assets/lab/previews/studio.webp' | relative_url }}" x="930" width="799" height="820" clip-path="url(#studio-profile)" decoding="async"/>
+        <clipPath id="rooftop-edge"><path d="M0 0H1728V123L930 350V820H0Z"/></clipPath>
+        {% include lab/vents.html decorative=true %}
+        {% include lab/sign.html decorative=true %}
+      </svg>
+    {% endcase %}
+    <div class="lab-drizzle"></div>
+  </div>
+  <div class="lab-heading-inner">
+    <h1><a href="#lab-content">{{ page.title | escape }}</a></h1>
+    <p>{{ page.subtitle | default: page.description | escape }}</p>
+    {% if page.lab_page == 'news' or page.lab_page == 'publication' %}
+      <nav class="lab-jumps" aria-label="Browse by year">
+        {% if page.lab_page == 'news' %}
+          {% assign stories = site.data.lab.news | where_exp: 'item', "item.date >= '2025-01'" %}
+          {% assign previous_year = '' %}
+          {% for item in stories %}
+            {% assign year = item.date | slice: 0, 4 %}
+            {% unless year == previous_year %}<a href="#news-{{ item.id }}">{{ year }}</a>{% endunless %}
+            {% assign previous_year = year %}
+          {% endfor %}
+        {% else %}
+          {% assign years = site.data.lab.publications | where_exp: 'paper', "paper.year >= 2025" | map: 'year' | uniq %}
+          {% for year in years %}<a href="#publication-year-{{ year }}">{{ year }}</a>{% endfor %}
+        {% endif %}
+      </nav>
+    {% elsif page.lab_page == 'team' %}
+      <nav class="lab-jumps" aria-label="Team directory">
+        <a href="#person-{{ site.data.lab.team.lead.id }}">Lab lead</a>
+        {% if site.data.lab.team.phd_students.size > 0 %}<a href="#group-phd_students">PhD students</a>{% endif %}
+      </nav>
+    {% endif %}
+    {% include lab/cyber-cat.html %}
+  </div>
 </header>

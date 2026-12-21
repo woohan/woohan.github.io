@@ -1,15 +1,12 @@
 {% assign publications_by_year = include.publications | group_by: "year" %}
-{% assign show_cat = include.show_cat | default: false %}
-{% assign first_publication = true %}
 <div class="lab-publication-years">
   {% for year in publications_by_year %}
     <section class="lab-publication-year" aria-labelledby="publication-year-{{ year.name }}">
       <h2 id="publication-year-{{ year.name }}">{{ year.name }}</h2>
-      <div class="lab-publication-list{% if show_cat and first_publication %} lab-subpage-cat-stage lab-subpage-cat-stage--compact{% endif %}">
+      <div class="lab-publication-list">
         {% for item in year.items %}
-          <article class="lab-publication-row{% if show_cat and first_publication %} lab-publications-cat-host lab-subpage-cat-host lab-subpage-cat-host--compact{% endif %}" id="publication-{{ item.id }}">
+          <article class="lab-publication-row" id="publication-{{ item.id }}">
             {% if item.report %}<a class="lab-publication-row__overlay" href="{{ item.report | relative_url }}" aria-label="Read the report: {{ item.title }}"></a>{% endif %}
-            {% if show_cat and first_publication %}{% include lab/cyber-cat.html %}{% endif %}
             <div class="lab-publication-row__content">
               <h3>{{ item.title }}</h3>
               <p>{{ item.authors }}</p>
@@ -19,7 +16,9 @@
                 {% endfor %}
               </span>
             </div>
-            <img class="lab-publication-thumb" src="{{ item.image | relative_url }}" style="object-position: {{ item.image_position | default: 'center' }}" alt="Representative figure for {{ item.title }}" loading="lazy">
+            {% if include.enlarge %}<a class="lab-figure-link" href="{{ item.image | relative_url }}" aria-label="Enlarge figure for {{ item.title | escape }}">{% endif %}
+            <img class="lab-publication-thumb" src="{{ item.image | relative_url }}" {% if include.enlarge %}{% include lab/preview-srcset.html image=item.image %}{% endif %} style="object-position: {{ item.image_position | default: 'center' }}" alt="Representative figure for {{ item.title }}" loading="lazy">
+            {% if include.enlarge %}</a>{% endif %}
             <div class="lab-publication-links" aria-label="Links for {{ item.title }}">
               {% if item.report %}<a href="{{ item.report | relative_url }}">Report</a>{% endif %}
               {% if item.links.pdf %}<a href="{{ item.links.pdf }}">PDF</a>{% endif %}
@@ -28,7 +27,6 @@
               {% if item.links.project %}<a href="{{ item.links.project }}">Project</a>{% endif %}
             </div>
           </article>
-          {% assign first_publication = false %}
         {% endfor %}
       </div>
     </section>

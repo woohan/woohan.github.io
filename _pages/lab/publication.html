@@ -4,11 +4,75 @@ title: Publications
 permalink: /lab/publication/
 lab_page: publication
 description: "Selected publications from CyberPUNK Lab."
+subtitle: "Selected publications in cybersecurity, privacy, dependable systems, and trustworthy AI."
 ---
 
-<div class="lab-subpage">
-  {% include lab/page-header.html icon="/assets/lab/icons/publication.svg" description="Selected publications in cybersecurity, privacy, dependable systems, and trustworthy AI." %}
-
+<div id="lab-content" class="lab-subpage">
   {% assign visible_publications = site.data.lab.publications | where_exp: "item", "item.year >= 2025" %}
-  {% include lab/publication-list.html publications=visible_publications show_cat=true %}
+  {% include lab/publication-list.html publications=visible_publications enlarge=true %}
 </div>
+<dialog class="lab-figure-dialog" aria-labelledby="figure-title">
+  <header>
+    <span id="figure-title" aria-live="polite"></span>
+    <form method="dialog"><button type="submit" aria-label="Close figure" autofocus>×</button></form>
+  </header>
+  <div class="lab-figure-stage"></div>
+  <footer>
+    <button type="button" aria-label="Previous figure" aria-keyshortcuts="ArrowLeft" data-step="-1">←</button>
+    <span class="lab-figure-count"></span>
+    <button type="button" aria-label="Next figure" aria-keyshortcuts="ArrowRight" data-step="1">→</button>
+  </footer>
+</dialog>
+<script>
+  (() => {
+    const dialog = document.querySelector('.lab-figure-dialog');
+    if (!dialog.showModal) return;
+    const links = Array.from(document.querySelectorAll('.lab-figure-link'));
+    const stage = dialog.querySelector('.lab-figure-stage');
+    const position = dialog.querySelector('.lab-figure-count');
+    const buttons = dialog.querySelectorAll('[data-step]');
+    let index;
+    function show(next) {
+      if (!links[next]) return;
+      index = next;
+      const link = links[index];
+      const thumb = link.querySelector('img');
+      const image = new Image();
+      image.alt = thumb.alt;
+      image.src = thumb.currentSrc || thumb.src;
+      stage.replaceChildren(image);
+      /* Keep the thumbnail visible until the full image has decoded. */
+      if (image.src !== link.href) {
+        const full = new Image();
+        full.alt = thumb.alt;
+        full.src = link.href;
+        full.decode().then(() => image.replaceWith(full)).catch(() => {});
+      }
+      dialog.querySelector('#figure-title').textContent = link.closest('article').querySelector('h3').textContent;
+      position.textContent = (index + 1) + ' / ' + links.length;
+      buttons.forEach(button => {
+        button.setAttribute('aria-disabled', String(!links[index + Number(button.dataset.step)]));
+      });
+    }
+    links.forEach((link, i) => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(i);
+        dialog.showModal();
+      });
+    });
+    buttons.forEach(button => button.addEventListener('click', () => show(index + Number(button.dataset.step))));
+    dialog.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    dialog.addEventListener('close', () => stage.replaceChildren());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  })();
+</script>

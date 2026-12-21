@@ -1,0 +1,43 @@
+<svg class="figure {{ include.pose }}" {% if include.in_window %}width="72" height="146" {% endif %}viewBox="0 0 72 146" aria-hidden="true" fill="#030c16" stroke-linejoin="round">
+  {% if include.pose == "desk" %}
+    <ellipse cx="43" cy="134" rx="39" ry="4" fill="#020812" opacity=".7"/>
+    <path d="M8 37L16 39Q15 63 24 87L55 88 53 97H21L16 78Z" stroke="#22415a" stroke-width="1.5"/>
+    <path d="M8 37H14L20 56 15 69H10L6 45ZM17 88Q18 85 29 85H54L57 92H20ZM30 94H38V123L57 130H13L30 123Z" fill="#051421"/>
+    <path d="M11 47L15 58 14 64M18 91H55M36 103V122M36 123L54 129" stroke="#456172" stroke-width="1.25" fill="none"/>
+    <circle cx="14" cy="132" r="3"/><circle cx="54" cy="132" r="3"/>
+    <path d="M25 72L43 75Q66 77 68 84L75 124 83 129 79 132H65L53 93H31Q21 90 25 72Z"/>
+    <path d="M32 85L57 87 58 100 53 129 62 135H42L46 95H33Z" fill="#081826"/>
+    <path d="M44 78L65 83 70 96M53 107L51 120" stroke="#29546a" fill="none"/>
+    <path d="M72 39L95 36 101 61 80 64Z" fill="#071926" stroke="#387693"/>
+    <path d="M83 42L92 41 95 56 86 57ZM88 59H92V69H100V71H80V69H88Z" fill="#142c3a"/>
+    <path d="M72 40L80 63M49 69H74" fill="none" stroke="#81d7e8" stroke-width="1.6"/>
+    <path d="M90 59Q78 79 91 94T91 120" fill="none" stroke="#030c16" stroke-width="1.5"/>
+    <path d="M45 71H118V76H45ZM94 76H100V136H94Z"/>
+    <path d="M47 71H117M94 76V133" stroke="#2a5165"/>
+    <path d="M103 61H111L110 70H104Z" fill="#233748"/>
+  {% else %}
+    <path d="M24 72H47L42 104 46 138 51 141H34L33 129 29 106 27 135 32 142H14L18 110Z"/>
+  {% endif %}
+  <g class="coat">
+    <path d="M33 23Q21 27 20 46L21 59 16 80 27 82 29 77 31 83 51 80 48 68 49 64 46 57 50 46 45 31Z"/>
+    <path d="M27 31L36 39 43 65 26 71 31 55 26 52Z" fill="#0d1a29"/>
+    <g class="profile">
+      <path d="M31 28L32 18Q24 5 38 4L48 9 49 15 52 20 49 20 48 25 41 24 41 32Z" fill="#102030"/>
+      <path d="M30 22L26 15 23 15 26 10 24 9 30 5 28 4Q41 -2 47 6L51 5 49 9 52 11 43 12 40 19 37 15 35 20 36 23Z"/>
+      <path d="M47 16L51 16M48 22H46M42 16L37 14" stroke="currentColor" opacity=".7"/>
+      <path d="M50 10L48 15 52 20 49 20 48 25 43 24" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      {% if include.pose == "tablet" %}<path d="M29 11C13 -1 22 22 8 26Q25 28 29 11"/>{% endif %}
+    </g>
+    {% if include.pose == "tablet" %}
+      <g class="tablet-arm">
+        <path d="M25 40L30 63 37 66 59 52 55 48 39 54 36 35Z" stroke="#102337"/>
+        <path d="M46 50L64 40 69 41 59 53 48 54Z" fill="#10516c" stroke="#68b8c3"/>
+        <path d="M54 53L55 48 62 46 59 54Z"/>
+      </g>
+    {% else %}
+      <path d="M42 43L49 60H62L69 65 47 68 38 58Z" fill="#0c2231"/>
+      <path class="typing" d="M27 39L32 68 39 73 67 68 69 64 44 64 38 39Z" stroke="#173040"/>
+      <path d="M36 37L43 62 53 64M29 27L22 32 20 41" stroke="currentColor" fill="none" opacity=".4"/>
+    {% endif %}
+  </g>
+</svg>

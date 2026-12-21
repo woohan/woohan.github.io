@@ -1,0 +1,611 @@
+.night { position:relative; margin:0 auto; max-width:2200px; }
+.night svg { display:block; width:100%; }
+.night [role=button] { cursor:pointer; outline:none; }
+.night [role=button]:focus-visible { filter:drop-shadow(0 0 6px white); }
+#tower {
+  /* Keep the silhouette behind the live letters while full artwork loads. */
+  --sky-base:url(previews/sky-base.webp);
+  --sky:url(previews/harbour.webp);
+  --studio:url(previews/studio.webp);
+  --ledge:url(previews/ledge.webp);
+  --facade:url(previews/facade-lower.webp);
+  max-width:1920px; margin:auto; isolation:isolate; position:relative; overflow:clip;
+  container-type:inline-size; color:#c1cdd2;
+}
+@media(max-width:760px) {
+  #tower {
+    --sky:url(previews/harbour-small.webp);
+    --studio:url(previews/studio-small.webp);
+    --ledge:url(previews/ledge-small.webp);
+    --facade:url(previews/facade.webp);
+  }
+}
+.lab-stream :is(#publication,#research-floor):not(.ready) {--facade:none}
+.lab-stream #team:not(.ready) .lab-projection {display:none}
+#tower button { background:none; padding:0; color:inherit; border:0; cursor:pointer; font:inherit; }
+#tower [role=button] {cursor:pointer}
+#tower :focus-visible {outline:2px solid #b2f4ff; outline-offset:-2px}
+#tower [id] {scroll-margin-top:90px}
+#tower svg {display:block;width:100%}
+/* Each storey has its own natural-ratio camera window on the facade.
+   Extra room for wrapped text extends the dark wall, never the painting. */
+#roof {overflow:hidden;background:#041120}
+.sky {
+  position:relative;z-index:1;
+  background:
+    linear-gradient(103deg,transparent 54%,#12132422 78%,#02081752),
+    var(--studio) right top / 46.18% 90.14% no-repeat,
+    var(--ledge) center bottom / 100% 9.9% no-repeat,
+    var(--sky-base) center / cover;
+}
+/* Trace the roof parapet, slate fascia and drainpipe in camera space. */
+.horizon {
+  position:absolute;inset:0;pointer-events:none;
+  clip-path:polygon(0 0,70% 0,70% 19%,59% 26.25%,56.94% 36.94%,53.94% 38.5%,
+    53.94% 52.9%,55.28% 53.7%,55.28% 56.95%,57.5% 59%,57.5% 81.5%,56.5% 81.5%,
+    55.54% 83%,55.54% 90.11%,0 90.11%);
+  mask-image:linear-gradient(90deg,black 55%,transparent 69%);
+}
+#tower #district {
+  position:absolute;top:0;left:0;width:69.445%;height:90.11%;
+  background:var(--sky) center / 100% 100% no-repeat;
+  transform-origin:0 0;
+}
+#midnight {position:relative}
+/* Reflected channels are broken by the edges of the wet roof tiles. */
+.sky::after {
+  content:"";position:absolute;bottom:2.4%;right:0;width:46%;height:7.4%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 20% 86% at 23% 38%,#32d6f247,transparent),
+    radial-gradient(ellipse 17% 84% at 55% 52%,#ff39253d,transparent),
+    radial-gradient(ellipse 14% 69% at 83% 45%,#ffe5b637,transparent);
+  mask-image:repeating-linear-gradient(178deg,#000b 0 2%,#0004 4%,#000d 6%,#0009 11%,#0000 13%,#000b 15%);
+}
+/* Cache the filtered letters independently of the aircraft and rotating fans.
+   Match the cropped SVG to the same 1728 × 910 coordinate system. */
+#tower .fascia {
+  position:absolute;right:0;top:calc(100% * 72 / 910);width:50%;
+  pointer-events:none;transform:translateZ(0);
+}
+#neon > path {pointer-events:visiblePainted}
+#floors {position:relative;background:#03111d}
+.floor,#railway {position:relative}
+#roof::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 22% 36%,#86cfff66,transparent 47%);opacity:0}
+#roof.flash::after {animation:storm 1.4s ease}
+@keyframes storm {40%{opacity:.7}}
+/* The desktop panels use two strips of the 971px-wide painting, starting at
+   y=410 and y=726. On phones a single smaller version covers both floors. */
+.housing {
+  position:relative; z-index:3; --cut:.65cqw;
+  --bezel:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  padding:clamp(7px,.85cqw,15px);
+}
+.office span {position:absolute;bottom:0;width:21%;color:#72c1ca}
+.writer {transform:scaleX(-1)}
+.tablet-arm {transform-origin:31px 39px;animation:read 8s infinite ease}
+.typing {transform-origin:35px 48px;animation:type 3.8s infinite}
+.profile {transform-origin:36px 27px;animation:study 7s infinite}
+.desk .profile {animation-delay:-3s}
+@keyframes read {0%,30%,95%,100%{transform:rotate(9deg)}49%,85%{transform:rotate(-8deg)}}
+@keyframes study {0%,30%,100%{transform:rotate(-3deg)}50%,80%{transform:rotate(13deg)}}
+@keyframes type {0%,14%,26%,46%,65%,100%{transform:rotate(0)}6%,19%,38%,51%{transform:rotate(-5deg)}}
+#tower .office .lamp {
+  inset:0;width:100%;
+  background:
+    radial-gradient(ellipse 17% 10% at 30% 46%,#fff3afab,#ffad5444 46%,transparent),
+    radial-gradient(ellipse 18% 11% at 77% 28%,#fff5c0bf,#ffad5455 48%,transparent),
+    radial-gradient(ellipse 23% 56% at 77% 52%,#ffb25969,transparent),
+    radial-gradient(ellipse 19% 51% at 30% 67%,#ffad545c,transparent);
+  opacity:0;transition:opacity .48s ease-in-out;
+}
+#tower .office[aria-pressed=true] .lamp {opacity:1}
+#tower .office .figure {transition:color .52s}
+#tower .office[aria-pressed=true] .figure {color:#ffcb8b}
+#rain {position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:2}
+#tower :is(.out,.out *),#tower .out *::before,#tower .out *::after,
+#tower.resting *,#tower.resting *::before,#tower.resting *::after {animation-play-state:paused!important}
+#tower .night.intro {animation:dawn 1.6s ease}
+@keyframes dawn {from {opacity:.52}to {opacity:1}}
+#tower .entries > a:focus-visible {outline-offset:2px}
+/* Light is projected outside the metal casing. Only the glass clips the raster. */
+#news,#opportunities {--rgb:250,156,58;--accent:#ffd28e}
+#team,#publication {--rgb:66,192,223;--accent:#93e6f5}
+.housing {
+  isolation:isolate;
+  color:#e7f2f6;
+}
+.housing::before,.housing::after {content:"";position:absolute;pointer-events:none}
+.housing::before {
+  z-index:-2;inset:.3cqw .2cqw .16cqw;
+  background:rgba(var(--rgb),.21);
+  box-shadow:0 -.22cqw 1.15cqw -.22cqw rgba(var(--rgb),.42),
+    0 .4cqw 2.5cqw .17cqw rgba(var(--rgb),.31),0 0 4cqw 1.3cqw rgba(var(--rgb),.11);
+  opacity:.58;transition:opacity .45s;
+}
+.housing:is(:hover,:focus-within)::before {
+  opacity:1;
+}
+.housing::after {
+  z-index:-1;inset:0;clip-path:var(--bezel);
+  background:
+    linear-gradient(90deg,transparent 6%,#060c16 6.1%,#546371 6.2%,transparent 6.35% 94%,#070e16 94.1%,#344352 94.2%,transparent 94.3%),
+    radial-gradient(ellipse 48% 2.6% at 28% 2.8%,rgba(var(--rgb),.62),transparent),
+    radial-gradient(ellipse 40% 1.7% at 68% 98%,rgba(var(--rgb),.43),transparent),
+    linear-gradient(90deg,transparent .5%,rgba(var(--rgb),.2) .97%,transparent 2.3% 97.2%,rgba(var(--rgb),.16) 98.8%,transparent 99.7%),
+    linear-gradient(#5d7282,#253848 4px,#0b1823 12%,#08121d 77%,#142334 98%,#020914 100%);
+  box-shadow:inset 0 1px #8297a6,inset 2px 0 1px #334655,inset 0 -4px #030914,inset -1px 0 #364e61;
+}
+/* Countersunk fixings and two rows of ventilation slots, recessed into the rim. */
+.chassis {
+  position:absolute;inset:0;pointer-events:none;
+  --screw:radial-gradient(circle,#02070c 0 18%,#4c5e6d 21% 40%,#081017 44% 62%,#35485b 65% 70%,transparent 74%);
+  --bolt:clamp(4px,.43cqw,8px);
+  background:
+    var(--screw) 3% 1% / var(--bolt) var(--bolt),var(--screw) 97% 1% / var(--bolt) var(--bolt),
+    var(--screw) 3% 99% / var(--bolt) var(--bolt),var(--screw) 97% 99% / var(--bolt) var(--bolt),
+    repeating-linear-gradient(90deg,#010811 0 3px,#354351 3px 4px,transparent 4px 7px) 84% 99.25% / 13% .3cqw;
+  background-repeat:no-repeat;
+}
+.chassis::before,.chassis::after {
+  content:"";position:absolute;top:-.2cqw;height:.66cqw;width:9%;
+  background:linear-gradient(#324654,#091421 34%,#0c141f 78%,#304352);
+  box-shadow:0 2px 3px #0008;
+}
+.chassis::before {left:10%}
+.chassis::after {right:10%}
+.display {
+  isolation:isolate;
+  --cut:clamp(2px,.22cqw,5px);
+  background:
+    radial-gradient(ellipse 64% 67% at 8% 0,rgba(var(--rgb),.17),transparent),
+    linear-gradient(171deg,#0b2031,#051422 56%,#081a29);
+  box-shadow:inset 0 0 0 1px rgba(var(--rgb),.69),
+    inset 0 0 .65cqw rgba(var(--rgb),.22),inset 0 0 3.3cqw rgba(var(--rgb),.135);
+}
+.glass-reflection {
+  position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:
+    linear-gradient(62deg,transparent 14%,#88cfee21 14.14%,transparent 27%,#afdbf31c 27.3% 27.7%,transparent 27.9%),
+    var(--sky) center 68%/auto max(175%,54cqw) no-repeat;
+  mask-image:linear-gradient(175deg,#000c 0%,#0003 24%,transparent 53%);
+  transform:scaleX(-1);opacity:.3;
+}
+#news .display {
+  background:
+    radial-gradient(ellipse 85% 80% at 9% 0,rgba(var(--rgb),.19),transparent),
+    linear-gradient(171deg,#171f28,#0a1320 58%,#111c28);
+}
+#news .glass-reflection {opacity:.38;background-position:center,center 79%}
+#research-floor .glass-reflection {opacity:.24}
+#team .glass-reflection {background-position:center,right 62%}
+.display::before,.display::after {content:"";position:absolute;inset:0;pointer-events:none}
+.display::before,.glass-light {
+  transition:opacity .45s;
+  z-index:-1;
+}
+.display::before {
+  opacity:.83;
+  background:
+    radial-gradient(ellipse 52% 1.25% at 31% 0,rgba(var(--rgb),.83),transparent),
+    radial-gradient(ellipse 27% .85% at 78% 100%,rgba(var(--rgb),.66),transparent),
+    radial-gradient(ellipse .6% 42% at 0 31%,rgba(var(--rgb),.64),transparent),
+    radial-gradient(ellipse .52% 47% at 100% 70%,rgba(var(--rgb),.47),transparent),
+    repeating-linear-gradient(transparent 0 3px,#02051019 3px 4px);
+}
+.glass-light {
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 29% 59% at center,rgba(var(--rgb),.16),transparent),
+    linear-gradient(117deg,transparent 42%,#e4fcff06 49%,#b9eaff0d 49.2%,transparent 60%);
+  mask-image:radial-gradient(ellipse at center,#000 40%,transparent 73%);
+  transform:translate(-30%,-35%);
+}
+@media (hover:hover) and (pointer:fine) {
+  .display:hover .glass-light {opacity:1;will-change:transform}
+}
+.display::after {
+  bottom:auto;height:15%;transform:translateY(-110%);
+  background:linear-gradient(transparent,rgba(var(--rgb),.035) 80%,rgba(var(--rgb),.11) 98%,transparent);
+}
+.display h2 {
+  text-shadow:0 0 .07em rgba(var(--rgb),.51),0 0 .42em rgba(var(--rgb),.4),0 0 1.2em rgba(var(--rgb),.35);
+}
+#tower .display :is(footer,b,time,strong,.resources) {text-shadow:0 0 .65em rgba(var(--rgb),.25)}
+
+.mount {
+  position:absolute;inset:5% -1.2cqw;pointer-events:none;z-index:-3;
+  background:linear-gradient(#426071,#061626 12%,#182731 66%,#02070f 72%) center 15%/100% 2cqw no-repeat,
+    linear-gradient(#426071,#061626 12%,#182731 66%,#02070f 72%) center 85%/100% 2cqw no-repeat;
+  filter:drop-shadow(0 .65cqw .25cqw #000b);
+}
+.mount::before,.mount::after {
+  content:"";position:absolute;top:12%;height:76%;width:1.9cqw;
+  background:radial-gradient(circle at 50% 7%,#020812 0 5%,transparent 7%) center top/100% 4cqw repeat-y,
+    linear-gradient(90deg,#314552,#102031 30%,#08131e);
+  box-shadow:inset 1px 1px #516574,inset -1px 0 rgba(var(--rgb),.5);
+}
+.mount::after {right:0;transform:scaleX(-1)}
+#tower #rooftop-cat:focus-visible {outline:none;filter:drop-shadow(0 0 3px #77ddff)}
+/* Stage coordinates are percentages of the 1728 × 910 roof painting.
+   Cat origin is the head. Its feet are 193 units below that origin. */
+#news {position:absolute;left:4.7%;width:48.2%;bottom:10.3%}
+@media(min-width:961px) {
+  /* A slight return toward the lab. Anchor the feet to the parapet. */
+  #news .housing {transform:perspective(183cqw) rotateY(13deg);transform-origin:100% 100%}
+}
+#news .housing {min-height:25cqw;padding:clamp(10px,1.12cqw,22px)}
+#news .display {padding-right:7.4cqw}
+#tower .foreground {
+  position:absolute;z-index:4;pointer-events:none;overflow:visible;transform:translateZ(0);
+  left:44.1%;bottom:.46cqw;width:22.5cqw;
+}
+#rooftop-cat {pointer-events:visiblePainted}
+.screen-rim {opacity:0;transition:opacity .42s}
+#rooftop-cat #ear-left > path:first-child {transition:stroke .42s}
+#news:is(:hover,:focus-within,:has(.powered)) + .foreground .screen-rim {opacity:.86}
+#news:is(:hover,:focus-within,:has(.powered)) + .foreground #ear-left > path:first-child {stroke:#ffe2a0}
+#tower .office {
+  position:absolute;z-index:1;right:5%;width:34%;height:22.8cqw;bottom:9cqw;
+  overflow:hidden;clip-path:polygon(0 39%,100% 5%,100% 94.6%,0 100%);
+}
+.reader {left:17%}
+#tower .office span:not(.lamp) {width:16%}
+#tower .office::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 14% 30% at 65% 70%,#68d8fa73,transparent),
+    linear-gradient(0deg,#030c19a1,transparent 16%);
+}
+#tower .office::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 42%,#020e1a 42.4% 44.6%,#173440 44.7%,transparent 45%),
+    linear-gradient(112deg,transparent 8%,#71caff13 38%,transparent 38.3% 39%,#63cce00b 39.3%,transparent 43% 60%,#649fde14 60.2%,transparent 75%),
+    linear-gradient(180deg,#071726e8,#081a2794 58%,#061c29d6),var(--sky) right 79% / 145% auto;
+  opacity:.27;
+}
+#tower .office.powered::after {animation:desk-glow 2.1s ease-out}
+@keyframes desk-glow {40% {box-shadow:inset 0 -4cqw 6cqw #35c9fa40}}
+.housing.powered::before {animation:reflected-light 1.9s ease-out}
+@keyframes reflected-light {35%{opacity:1}}
+#publication,#research-floor {
+  background:linear-gradient(90deg,#040e1d91,transparent 27% 88%,#03112745),
+    var(--facade) center var(--offset) / 100% auto no-repeat,#041422;
+}
+#publication {--facade:url(previews/facade-upper.webp);--offset:-.1cqw;min-height:35cqw;padding:2cqw 12% 1cqw 12%;display:grid}
+#research-floor {
+  position:relative;--offset:-26.56cqw;display:grid;
+  grid-template-columns:45fr 55fr;gap:3cqw;padding:3cqw 6% 4cqw 6%;
+}
+#research-floor::after {
+  content:"";position:absolute;inset:auto 0 0;height:4cqw;pointer-events:none;
+  background:linear-gradient(transparent,var(--lab-night));
+}
+#research-floor .floor {display:flex;min-width:0}
+.housing {display:grid;min-width:0;width:100%;grid-template-columns:minmax(0,1fr)}
+.display {
+  position:relative;clip-path:var(--bezel);display:flex;flex-direction:column;
+  padding:1.1em 1.45em .9em;min-width:0;
+  font:clamp(16px,1.32cqw,22px)/1.35 "Helvetica Neue",Arial,sans-serif;
+}
+.display h2 {
+  margin:0 0 .26em;font:700 clamp(23px,2.1cqw,36px)/1.13 "Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.055em;text-transform:uppercase;color:var(--accent);
+}
+.display h2 a {display:inline-block;transform:scaleX(.94);transform-origin:left}
+#news .display h2 {font-size:clamp(27px,2.45cqw,42px)}
+.display footer {margin-top:auto;padding-top:.82em;color:var(--accent);font-size:.92em;font-weight:600}
+#tower .display a {color:inherit;text-decoration:none}
+#tower .display :is(footer,.resources) a:hover {color:white;text-decoration:underline}
+#tower .entries {display:flex;flex-direction:column;flex:1;gap:0;padding:0}
+#tower .entries > * {
+  position:relative;
+  isolation:isolate;
+  flex:1 0 auto;display:flex;align-items:center;gap:1em;margin:0;
+  border:0;border-bottom:1px solid rgba(var(--rgb),.2);padding:.59em 0;
+  font:inherit;line-height:1.35;color:#cedce2;box-shadow:none;background:none;
+  transform-origin:38% 100%;
+  transition:transform var(--lab-lift),color .22s;
+}
+/* Light the individual line of glass. The frame and its reflection stay fixed. */
+#tower .entries > *::after {
+  content:"";position:absolute;inset:0 -.52em -1px;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--accent),transparent 86%) bottom left / 100% 1px no-repeat,
+    linear-gradient(90deg,rgba(var(--rgb),.2),rgba(var(--rgb),.045)),
+    #06121dec;
+  box-shadow:0 5px 14px #01081080,0 0 14px rgba(var(--rgb),.14),inset 0 1px rgba(var(--rgb),.38);
+  opacity:0;
+  transition:opacity .2s;
+}
+#tower .entries > :is(:active,:focus-within)::after {opacity:1}
+@media (hover:hover) and (pointer:fine) {
+  #tower .entries > :hover::before {
+    content:"";position:absolute;pointer-events:none;width:40%;height:1.1em;bottom:-1px;left:0;
+    transform:translateX(var(--glint-x,0%));
+    background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(var(--rgb),.22),transparent),
+      radial-gradient(ellipse 3rem 2px at 50% 100%,#fff,transparent);
+    will-change:transform;
+  }
+  #tower .entries > :hover {z-index:1;color:white}
+  #tower .entries > :hover::after {opacity:1}
+  #tower .entries > :hover :is(time,b,small) {color:var(--accent)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #tower .entries > :hover {transform:scale(1.028)}
+  #tower .entries > .lab-home-publication:hover {transform:scale(1.016)}
+  #tower .entries > :active {transform:scale(.997);transition-duration:80ms}
+}
+#tower .entries time {
+  white-space:nowrap;font:500 .78em/1.4 ui-monospace,Menlo,monospace;
+  letter-spacing:.02em;color:#efbc7d;background:none;padding:0;border:none;text-transform:uppercase;
+}
+#tower .lab-home-news:first-child {color:#fff1d9}
+#tower .lab-home-publication,#tower .lab-home-opening {flex-direction:column;align-items:stretch;justify-content:center;gap:.26em}
+#tower .lab-home-publication > a {display:grid;grid-template-columns:24% 1fr;gap:1em;width:auto;background:none;border:0;padding:0;font:inherit;color:#dfecf2}
+.lab-home-publication b {font-size:.89em;line-height:1.25;color:#75d8e6}
+.resources {margin-left:24%;padding-left:1em;display:flex;flex-wrap:wrap;gap:0 1em;color:#86d5ee}
+#tower .resources a {font:600 .72em/1.7 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em}
+#tower .resources strong {color:#efc278;font-size:.79em;line-height:1.6}
+#tower .lab-name-list > a {justify-content:space-between;color:#d4edf2}
+#tower .entries small {font-size:.77em;color:#a4bbca;line-height:1.45}
+#tower .lab-name-list small {text-align:right}
+#tower .lab-home-opening {color:#fff0da}
+#tower .lab-home-opening small {color:#b6c4cb}
+.lab-home-opening em {font-style:normal;color:#ecc488}
+.lab-home-opening .open {color:#85dcb4}
+@media(prefers-reduced-motion:reduce){
+  #tower *,#tower *::before,#tower *::after {animation:none!important;transition:none!important}
+  #neon.energized :is(.near-light,.wall-light) {opacity:.96}
+}
+
+/* The billboard is freestanding; its edge, power conduit and supports
+   terminate at the parapet rather than hanging off the wall behind. */
+#news .housing {box-shadow:-.4cqw .58cqw .22cqw -.2cqw #010914ce}
+#news .mount {
+  inset:0 .3cqw .3cqw -1.25cqw;clip-path:var(--bezel);
+  background:linear-gradient(90deg,#213a49 0,#061320 .35cqw,#112939 .48cqw,#020813 1.55cqw);
+  box-shadow:inset 0 2px #718693,inset 2px 0 #526f87;
+}
+#news .mount::before {top:0;left:0;height:100%;background:linear-gradient(#416076,transparent 13%,#081521 69%,#23485a 70%,#071321 72%);opacity:.44}
+#news .mount::after {
+  right:auto;left:.16cqw;top:18%;width:.63cqw;height:14%;opacity:.76;
+  background:repeating-linear-gradient(transparent 0 4px,#000812 4px 8px);
+  box-shadow:none;
+}
+#tower .conduit {position:absolute;width:4.4cqw;bottom:-1.08cqw;left:-4.48cqw;z-index:-4;pointer-events:none}
+#news::before {
+  content:"";position:absolute;inset:auto 0 -1.13cqw;height:1.65cqw;
+  background:linear-gradient(90deg,transparent 7%,#061523 7% 7.5%,#4b3e32 7.65%,#061523 8% 11%,transparent 11% 86%,#061523 86% 90%,transparent 90%);
+}
+#news::after {
+  content:"";position:absolute;left:2%;width:96%;height:4cqw;top:100%;
+  pointer-events:none;background:radial-gradient(ellipse 39% 66% at 27% 13%,#ffad4570,transparent),
+    radial-gradient(ellipse 40% 50% at 77% 17%,#ff872538,transparent);
+  mix-blend-mode:screen;
+}
+@media(max-width:760px) {
+  #tower .conduit {left:-2.86cqw;width:3.4cqw}
+  #news::before {bottom:-2.2cqw;height:2.5cqw}
+}
+#tower .lab-home-news {padding-right:.15em}
+#tower .lab-home-news span {text-wrap:pretty}
+#tower .display h2 {position:relative}
+#tower .display h2::before {
+  content:"";position:absolute;pointer-events:none;top:-128%;left:-1.5em;
+  height:2.65em;width:9em;
+  background:radial-gradient(ellipse closest-side,rgba(var(--rgb),.17),transparent);
+  z-index:-1;
+}
+#tower .display h2::after {
+  content:"";position:absolute;right:0;top:46%;width:1.65em;height:.15em;
+  background:
+    radial-gradient(circle at 95% 50%,#fffae5 0 3%,var(--accent) 3.5% 4.7%,transparent 5%),
+    linear-gradient(90deg,transparent,rgba(var(--rgb),.6)) left center/77% 1px no-repeat;
+  opacity:.72;transition:opacity .25s;
+}
+#tower .display:is(:hover,:focus-within) h2::after {opacity:1}
+#tower .display h2 a:is(:hover,:focus-visible) {
+  color:#fff;
+  text-shadow:0 0 .32em rgba(var(--rgb),.95),0 0 .8em rgba(var(--rgb),.8);
+}
+.display:has(h2 a:is(:hover,:focus-visible))::after {animation:read-display .8s ease-out both}
+@keyframes read-display {
+  from {transform:translateY(-110%)}
+  to {transform:translateY(680%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .display::after {display:none}
+}
+
+/* All profiles share a grid cell, so changing names can't move the projection. */
+.lab-projection {
+  position:absolute;z-index:2;left:3%;width:94%;pointer-events:none;display:grid;
+}
+#team .bio {
+  position:relative;grid-area:1/1;
+  display:grid;grid-template-columns:clamp(48px,5cqw,84px) 1fr;grid-template-areas:"photo text";
+  align-items:center;gap:1.25em;padding:1.05em 1.25em;
+  color:#c9e3ed;font:clamp(14px,1.05cqw,17px)/1.42 "Helvetica Neue",Arial,sans-serif;
+  background:
+    linear-gradient(122deg,#4ad7e61a,transparent 38%),
+    repeating-linear-gradient(#041422 0 3px,#071c29 3px 4px);
+  border:1px solid #34738a;border-bottom-color:#74eaff;
+  box-shadow:0 9px 18px #010712c9,0 0 22px #00ceff3d,inset 0 0 22px #16daf215;
+  visibility:hidden;opacity:0;
+  transition:opacity .12s, visibility 0s .12s;
+}
+#team .bio :is(img,.initials) {
+  grid-area:photo;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;
+  border:1px solid #5cbbcd;padding:2px;box-shadow:0 0 13px #49ebff40;
+  display:grid;place-items:center;
+}
+#team .bio b {display:block;margin-bottom:.25em;color:var(--accent);font-size:1.15em}
+#team .bio::after {
+  content:"";position:absolute;inset:auto 12% -10px;height:10px;pointer-events:none;
+  background:linear-gradient(#67edff4f,transparent);
+  clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);
+}
+#team [data-position="below"] .bio::after {top:-10px;transform:rotate(180deg)}
+#team [data-position="below"] .bio {border-color:#74eaff #34738a #34738a}
+#team .bio.is-visible {visibility:visible;opacity:1;transition-delay:0s}
+#team .lab-projection:has(.is-visible) .bio:not(.is-visible) {transition:none}
+@media (prefers-reduced-motion:no-preference) {
+  #team .bio.is-visible {animation:project .29s cubic-bezier(.18,.8,.22,1) backwards}
+  #team [data-position="below"] {--rise:-5px}
+  #team .bio.is-visible::before {transform:scale(1.09) rotate(55deg)}
+  @keyframes project {from {transform:translateY(var(--rise,5px)) scale(.977)}}
+}
+@media (max-width:960px) {
+  .lab-projection {left:1%;width:98%}
+  #team .bio {padding:.85em;gap:.86em;font-size:13px}
+}
+
+/* Tablets retain the skyline and both screens on the shared floor. */
+@media(max-width:1100px) {
+  .display {padding:.85em 1em}
+  #tower .entries > * {gap:.42em;padding:.51em 0}
+  #tower .lab-home-news {gap:.72em}
+  #publication {padding:2cqw 6% 2cqw 6%}
+  #research-floor {padding:3cqw 5% 4cqw 5%}
+  #tower .lab-name-list > a {flex-wrap:wrap}
+  #publication,#research-floor {background-color:#061525}
+  #publication {background-image:linear-gradient(transparent 22cqw,#061525 37cqw),var(--facade);
+    background-position:center top,center var(--offset)}
+  #research-floor {background-image:linear-gradient(transparent 25cqw,#061525 36cqw),var(--facade);
+    background-position:center top,center var(--offset)}
+}
+@media(min-width:761px) and (max-width:960px) {
+  #news .display {font-size:15px;padding:.75em 7.8cqw .75em 1em}
+  #tower .lab-home-news {display:block;padding:.36em 0}
+  #news .display footer {padding-top:.55em}
+  #tower .lab-home-news time {margin-right:.8em}
+  #tower .lab-name-list > a {display:block}
+  #tower .lab-name-list small {display:block;text-align:left;margin-top:.2em}
+}
+
+/* On phones extend the wall below the windows. Keep the cat and the
+   reflected ledge tied to the bottom of the variable-height News display. */
+@media(max-width:760px) {
+  #roof {
+    --wall:0 66cqw / 100% calc(100% - 66cqw) no-repeat;
+    background:
+      linear-gradient(180deg,#26506a 0,#051729 2px,#010914 1cqw,transparent 3.5cqw,transparent 85%,#051322) var(--wall),
+      linear-gradient(90deg,#03101a 88%,#112638 93%,#010916 93.4% 94%,#325069 94.2%,#091725 95.5%,#030d16 97%,#142938 97.4%,#020b14) var(--wall),
+      #061625;
+    padding:61cqw 9% 10cqw 3%;
+  }
+  #tower .sky {--ledge:none;width:143%;position:absolute;right:0;top:0;clip-path:inset(0 0 12.4%)}
+  #roof::before {content:"";position:absolute;inset:auto 0 0;height:11cqw;
+    background:var(--ledge) left bottom/100% auto no-repeat,var(--sky-base) left bottom/200% auto no-repeat}
+  #tower .office {top:28.9cqw;right:7%;width:48.6%;height:32.6cqw;bottom:auto}
+  #news {position:relative;left:auto;bottom:auto;width:100%}
+  #tower .foreground {width:min(46cqw,205px);left:66%;bottom:1.3cqw}
+  #news .display {padding-right:1em}
+  #tower .lab-home-news {display:block}
+  #tower .entries time {display:block;margin-bottom:.2em}
+  #tower .display {font-size:clamp(15px,3.35vw,17px)}
+  #tower .lab-home-publication > a {display:block}
+  #tower .lab-home-publication b {display:block;margin-bottom:.4em}
+  .resources {margin:0;padding:0}
+  #publication {--facade:inherit}
+  #publication,#research-floor {
+    padding:4cqw 5%;background:linear-gradient(90deg,#03101c80,#03101cb8),var(--facade) 34% center / auto 100%;
+  }
+  #research-floor {grid-template-columns:1fr;gap:6cqw}
+  #research-floor .floor {min-width:0}
+  #tower .lab-name-list > a {display:block}
+  #tower .lab-name-list small {display:block;text-align:left;margin-top:.14em}
+  .housing {--cut:6px}
+  .display h2,#news .display h2 {font-size:clamp(20px,5.55vw,26px)}
+  .resources strong {flex-basis:100%}
+  #tower .entries small {font-size:.86em}
+  #tower .entries time {font-size:13px}
+  #tower .resources a {font-size:13px;padding:.12em 0}
+  #tower .display footer a {display:inline-block;padding:.22em 0}
+}
+
+#tower .lab-home-news strong {display:inline;font:inherit;font-weight:550;color:#ffe4b5}
+#tower .lab-home-news em {font-style:normal;color:#f2be6a}
+#tower .lab-home-news:first-child time {position:relative;color:#ffd28f}
+#tower .lab-home-news:first-child time::before {
+  content:"";position:absolute;left:-.76em;top:calc(50% - .16em);width:.32em;height:.32em;
+  background:#ffd390;border-radius:50%;box-shadow:0 0 5px #ffaa46;
+}
+#tower .office .reader {bottom:-1%}
+
+#tower .lab-home-publication > a:is(:hover,:focus-visible) span {color:white}
+#tower .lab-home-publication .resources a {text-underline-offset:.23em}
+#news .housing::before {inset:.6cqw .45cqw 0;opacity:.45}
+#news .housing:is(:hover,:focus-within)::before {opacity:.9}
+@media(max-width:760px){
+  #tower .lab-home-news:last-child {padding-right:18cqw}
+  #tower .lab-home-news:nth-child(2) {padding-right:5cqw}
+  #tower .lab-home-opening small {line-height:1.48}
+}
+
+#tower .office .desk {overflow:visible}
+#tower .office .writer {right:12%;bottom:-1.7%}
+@media(min-width:500px) and (max-width:760px) {
+  #tower .lab-home-news time {display:inline-block;margin-right:.7em}
+  #tower .foreground {left:calc(84% - 62px)}
+  #news .display {font-size:16px;padding-top:.65em;padding-bottom:.6em}
+  #tower .lab-home-news {padding-block:.48em}
+  #tower .lab-home-news:nth-child(2) {padding-right:9cqw}
+}
+@media(max-width:350px) {
+  #tower .lab-home-news time {display:inline-block;font-size:11px;margin-right:.35rem}
+  #news .display {padding:.65em .75em;font-size:14px}
+  #tower .lab-home-news {padding-block:.4em}
+  #news .display footer {padding-top:.35em}
+}
+.lab-site .lab-visitor-strip {
+  padding: 1.4rem 1.5rem 0.4rem;
+  color: #9da8b8;
+  background: var(--lab-night);
+  border-top: 1px solid rgba(157, 168, 184, 0.12);
+}
+
+.lab-site .lab-visitor-strip__inner {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(240px, 360px);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.lab-site .lab-visitor-strip p {
+  margin: 0;
+  display: grid;
+  gap: 0.18rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.025em;
+}
+
+.lab-site .lab-visitor-strip strong {
+  color: #c8d1df;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.lab-site .lab-visitor-strip__map {
+  max-width: 360px;
+  overflow: hidden;
+}
+
+.lab-site .lab-visitor-strip__map #mapmyvisitors-widget {
+  display: block;
+  max-width: 100%;
+  opacity: 0.84;
+  filter: saturate(0.68) brightness(0.88);
+  transition: opacity 160ms ease, filter 160ms ease;
+}
+
+.lab-site .lab-visitor-strip__map:hover #mapmyvisitors-widget,
+.lab-site .lab-visitor-strip__map:focus-within #mapmyvisitors-widget {
+  opacity: 1;
+  filter: none;
+}
+
+@media(max-width: 620px) {
+  .lab-site .lab-visitor-strip__inner {grid-template-columns:1fr; justify-items:center}
+  .lab-site .lab-visitor-strip__map {width:100%}
+}

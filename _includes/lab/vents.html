@@ -1,0 +1,33 @@
+<defs>
+  <radialGradient id="intake">
+    <stop stop-color="#112639"/><stop offset="1" stop-color="#010811"/>
+  </radialGradient>
+  <linearGradient id="blade" x1=".1" y1=".9" x2=".7" y2=".2">
+    <stop stop-color="#0b1826"/><stop offset=".72" stop-color="#182f42"/><stop offset="1" stop-color="#294459"/>
+  </linearGradient>
+  <g id="blower">
+    {% for i in (0..6) %}
+    <path transform="rotate({{ i | times: 51.4286 }})" d="M-5 -7Q-5 -28 -28 -44Q-16 -57 1 -55Q16 -35 5 -8Z" fill="url(#blade)" stroke="#1c394f" stroke-width=".7"/>
+    {% endfor %}
+  </g>
+  <g id="grille">
+    <circle r="57" fill="none" stroke="#1c364a" stroke-width="2.5"/>
+    <circle r="12" fill="#081726" stroke="#254159" stroke-width="3"/>
+    <circle r="5" fill="#162c3e"/>
+    <g fill="none" stroke="#010811" opacity=".85">
+      <path d="M0 -57V-11M-49 28L-10 5M49 28L10 5" stroke-width="3"/>
+      {% for ring in (2..6) %}<circle r="{{ ring | times: 8.6 }}" stroke-width="1.4"/>{% endfor %}
+    </g>
+    <path d="M-56 -9A57 57 0 0 1 -13 -55" fill="none" stroke="#436478" stroke-width="1.4"/>
+  </g>
+</defs>
+<g clip-path="url(#rooftop-edge)">
+  {% for vent in (1..2) %}
+    <g transform="{% if vent == 1 %}translate(1467 143) scale(.91 .94){% else %}translate(1622 137) scale(.91 .95){% endif %}">
+      <circle r="56" fill="url(#intake)"/>
+      <use class="fan" href="#blower"/>
+      <use href="#grille"/>
+      {% unless include.decorative %}<circle class="fan-control" r="57" role="button" tabindex="0" fill="transparent" aria-label="Accelerate ventilation fan {{ vent }}"/>{% endunless %}
+    </g>
+  {% endfor %}
+</g>

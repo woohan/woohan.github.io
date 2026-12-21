@@ -32,7 +32,7 @@ news = read_yaml(ROOT.join("_data/lab/news.yml"))
 publications = read_yaml(ROOT.join("_data/lab/publications.yml"))
 opportunities = read_yaml(ROOT.join("_data/lab/opportunities.yml"))
 team = read_yaml(ROOT.join("_data/lab/team.yml"))
-people = [team["lead"], *team.fetch("groups", {}).values.flatten].compact
+people = [team["lead"], *team.fetch("phd_students", []), *team.fetch("research_assistants", []), *team.fetch("collaborators", [])].compact
 
 check_ids(news, "News", failures)
 check_ids(publications, "Publication", failures)
@@ -52,10 +52,10 @@ end
 
 home = Nokogiri::HTML(File.read(SITE.join("lab/index.html")))
 link_groups = {
-  ".lab-home-news" => 5,
-  ".lab-home-publication > a" => 5,
-  ".lab-name-list > a" => 5,
-  ".lab-home-opening" => 1
+  ".lab-home-news" => [news.size, 3].min,
+  ".lab-home-publication > a" => [publications.size, 3].min,
+  ".lab-name-list > a" => people.length,
+  ".lab-home-opening" => opportunities.length
 }
 links = link_groups.flat_map do |selector, expected_count|
   matches = home.css(selector)
@@ -63,6 +63,15 @@ links = link_groups.flat_map do |selector, expected_count|
     failures << "Expected #{expected_count} Lab home links matching '#{selector}', found #{matches.length}"
   end
   matches
+end
+# Ties within the same month keep the editorial order from news.yml.
+latest = news.group_by { |item| item.fetch("date") }.sort.reverse.flat_map(&:last).first(3)
+if home.css("#roof #news .lab-home-news").map { |a| a["href"] } != latest.map { |item| item["home_url"] }
+  failures << "Rooftop News must show the three latest stories in order"
+end
+expected_papers = publications.first(3).map { |item| "#publication-#{item['id']}" }
+if home.css("#publication .lab-home-publication > a").map { |a| "##{a['href'].split('#').last}" } != expected_papers
+  failures << "Publications must preserve the selected paper order"
 end
 documents = {}
 

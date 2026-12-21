@@ -6,134 +6,23 @@ lab_page: home
 description: "CyberPUNK Lab studies cybersecurity, privacy, and unknown risks in modern AI systems."
 ---
 
-<div class="lab-home-stage">
-  <div class="lab-home-backdrop" data-lab-cyber-scene aria-hidden="true">
-    <div class="lab-cyber-scene">
-      <div class="lab-scene-layer lab-scene-layer--base" data-depth="4">
-        <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/01_base_clean.png' | relative_url }}" width="3840" height="2160" alt="" fetchpriority="high" decoding="async">
-      </div>
-      <div class="lab-scene-facade">
-        <div class="lab-scene-layer lab-scene-layer--building" data-depth="6">
-          <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/02_building_facade_clean.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-        </div>
-        <div class="lab-scene-layer lab-scene-layer--neon lab-scene-layer--cyber" data-depth="6" data-neon="cyber">
-          <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/03_sign_cyber_clean.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-        </div>
-        <div class="lab-scene-layer lab-scene-layer--neon lab-scene-layer--punk" data-depth="6" data-neon="punk">
-          <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/04_sign_punk_clean.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-        </div>
-        <div class="lab-scene-layer lab-scene-layer--neon lab-scene-layer--lab" data-depth="6" data-neon="lab">
-          <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/05_sign_lab_clean.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-        </div>
-      </div>
-      <div class="lab-scene-layer lab-scene-layer--drones" data-depth="9" data-ambient="drones">
-        <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/06_drones_searchlights.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-      </div>
-      <div class="lab-scene-layer lab-scene-layer--screen lab-scene-layer--rain" data-depth="10" data-ambient="rain">
-        <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/07_rain_fog_overlay.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-      </div>
-      <div class="lab-scene-layer lab-scene-layer--screen lab-scene-layer--glow" data-depth="8" data-ambient="glow">
-        <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/09_other_illuminated_signs_overlay.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-      </div>
-      <div class="lab-scene-layer lab-scene-layer--foreground" data-depth="12">
-        <img class="lab-scene-layer__image" src="{{ '/assets/lab/cyberpunk-lab-layered/08_foreground_rooftop_person_clean.png' | relative_url }}" width="3840" height="2160" alt="" decoding="async">
-      </div>
+<div id="tower">
+  {% include lab/night.html %}
+  <div id="floors">
+    {% include lab/board.html kind="publication" title="Publications" more="All publications" %}
+    {% include lab/rail.html %}
+    <div id="research-floor">
+      {% include lab/board.html kind="team" title="Team" more="Meet the team" %}
+      {% include lab/board.html kind="opportunities" title="Opportunities" more="View openings" %}
     </div>
   </div>
-  <section class="lab-hero" role="img" aria-label="CyberPUNK Lab across a neon city skyline">
-    <span class="lab-hero__sr-title">CyberPUNK Lab: Cybersecurity, Privacy, and UNKnown risks</span>
-  </section>
-
-  <section class="lab-home-panels" aria-label="Latest lab information">
-    <div class="lab-home-grid">
-    <article class="lab-screen lab-screen--news">
-      <header class="lab-screen__header">
-        <h2><img src="{{ '/assets/lab/icons/news.svg' | relative_url }}" alt=""><span class="lab-screen__title">News</span></h2>
-      </header>
-      <div class="lab-screen__body">
-        {% for item in site.data.lab.news limit: 5 %}
-          {% assign news_title = item.home_title | default: item.title %}
-          <a class="lab-home-news" href="{{ item.home_url | relative_url }}">
-            <time datetime="{{ item.date }}">{{ item.date }}</time>
-            <span><strong>{% if news_title contains "accepted" or news_title contains "Accepted" %}🎉 {% endif %}{{ news_title }}</strong></span>
-            <b aria-hidden="true">↗</b>
-          </a>
-        {% endfor %}
-      </div>
-      <footer class="lab-screen__footer">
-        <a href="{{ '/lab/news/' | relative_url }}">More <span aria-hidden="true">→</span></a>
-      </footer>
-    </article>
-
-    <article class="lab-screen lab-screen--publications lab-publications-cat-host">
-      {% include lab/cyber-cat.html %}
-      <header class="lab-screen__header">
-        <h2><img src="{{ '/assets/lab/icons/publication.svg' | relative_url }}" alt=""><span class="lab-screen__title">Publications</span></h2>
-      </header>
-      <div class="lab-screen__body">
-        {% for item in site.data.lab.publications limit: 5 %}
-          <div class="lab-home-publication">
-            <time>{{ item.date }}</time>
-            <span>
-              <strong>{{ item.title }}</strong>
-              <span class="lab-home-tags">
-                {% for tag in item.tags %}
-                  <small class="lab-home-tag{% if tag contains "Honorable" or tag contains "Award" or tag contains "Spotlight" %} lab-home-tag--note{% endif %}">{{ tag }}</small>
-                {% endfor %}
-              </span>
-            </span>
-            <a href="{{ '/lab/publication/' | relative_url }}#publication-{{ item.id }}">Details</a>
-          </div>
-        {% endfor %}
-      </div>
-      <footer class="lab-screen__footer">
-        <a href="{{ '/lab/publication/' | relative_url }}">More <span aria-hidden="true">→</span></a>
-      </footer>
-    </article>
-
-    <div class="lab-home-grid__side">
-      <article class="lab-screen lab-screen--team">
-        <header class="lab-screen__header">
-          <h2><img src="{{ '/assets/lab/icons/team.svg' | relative_url }}" alt=""><span class="lab-screen__title">Team</span></h2>
-        </header>
-        <div class="lab-screen__body lab-name-list">
-          <a href="{{ '/lab/team/' | relative_url }}#person-{{ site.data.lab.team.lead.id }}">{{ site.data.lab.team.lead.name }} <small>Lead</small></a>
-          {% for person in site.data.lab.team.phd_students %}
-            <a href="{{ '/lab/team/' | relative_url }}#person-{{ person.id }}">{{ person.name }}</a>
-          {% endfor %}
-        </div>
-        <footer class="lab-screen__footer">
-          <a href="{{ '/lab/team/' | relative_url }}">More <span aria-hidden="true">→</span></a>
-        </footer>
-      </article>
-
-      <article class="lab-screen lab-screen--opportunities">
-        <header class="lab-screen__header">
-          <h2><img src="{{ '/assets/lab/icons/opportunities.svg' | relative_url }}" alt=""><span class="lab-screen__title">Opportunities</span></h2>
-        </header>
-        <div class="lab-screen__body">
-          {% for item in site.data.lab.opportunities limit: 1 %}
-            <a class="lab-home-opening" href="{{ '/lab/opportunities/' | relative_url }}#opportunity-{{ item.id }}">
-              <span><strong>{{ item.title }}</strong><small>{{ item.status }} · {{ item.deadline }}</small></span>
-              <b aria-hidden="true">→</b>
-            </a>
-          {% endfor %}
-        </div>
-        <footer class="lab-screen__footer">
-          <a href="{{ '/lab/opportunities/' | relative_url }}">More <span aria-hidden="true">→</span></a>
-        </footer>
-      </article>
-    </div>
-
-    </div>
-  </section>
+  <canvas id="rain" aria-hidden="true"></canvas>
 </div>
-
 <section class="lab-visitor-strip" aria-label="Visitors from worldwide">
   <div class="lab-visitor-strip__inner">
     <p><strong>Visitors from worldwide</strong></p>
     <div class="lab-visitor-strip__map">
-      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=R-bb3RjRQip9WtxOp98jvc3cR0Z6QEyrJUsVvn_MQn8&amp;cl=ffffff&amp;w=a&amp;t=n"></script>
+      <script async fetchpriority="low" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=R-bb3RjRQip9WtxOp98jvc3cR0Z6QEyrJUsVvn_MQn8&amp;cl=ffffff&amp;w=a&amp;t=n"></script>
       <noscript>Enable JavaScript to view the visitor map.</noscript>
     </div>
   </div>

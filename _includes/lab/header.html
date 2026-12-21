@@ -1,55 +1,23 @@
+{% assign lab_sections = 'home,news,team,publication,opportunities,about' | split: ',' %}
+{% capture lab_links %}
+  {% for section in lab_sections %}
+    {% assign label = section | capitalize %}
+    {% assign url = '/lab/' %}
+    {% unless section == 'home' %}{% assign url = url | append: section | append: '/' %}{% endunless %}
+    {% if section == 'publication' %}{% assign label = 'Publications' %}{% endif %}
+    <a href="{{ url | relative_url }}"{% if page.lab_page == section %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+{% endcapture %}
 <header class="lab-header">
   <div class="lab-header__inner">
-    {% assign lab_current_label = 'Home' %}
-    {% if page.lab_page == 'news' %}
-      {% assign lab_current_label = 'News' %}
-    {% elsif page.lab_page == 'team' %}
-      {% assign lab_current_label = 'Team' %}
-    {% elsif page.lab_page == 'publication' %}
-      {% assign lab_current_label = 'Publication' %}
-    {% elsif page.lab_page == 'opportunities' %}
-      {% assign lab_current_label = 'Opportunities' %}
-    {% elsif page.lab_page == 'about' %}
-      {% assign lab_current_label = 'About' %}
-    {% endif %}
-    <a class="lab-wordmark" href="{{ '/lab/' | relative_url }}" aria-label="CyberPUNK Lab home">
-      Cyber<span>PUNK</span> Lab
-    </a>
-    <nav class="lab-nav" aria-label="Lab navigation">
-      <a {% if page.lab_page == 'home' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/' | relative_url }}">
-        <img src="{{ '/assets/lab/icons/home.svg' | relative_url }}" alt=""><span class="lab-nav__label">Home</span>
-      </a>
-      <a {% if page.lab_page == 'news' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/news/' | relative_url }}">
-        <img src="{{ '/assets/lab/icons/news.svg' | relative_url }}" alt=""><span class="lab-nav__label">News</span>
-      </a>
-      <a {% if page.lab_page == 'team' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/team/' | relative_url }}">
-        <img src="{{ '/assets/lab/icons/team.svg' | relative_url }}" alt=""><span class="lab-nav__label">Team</span>
-      </a>
-      <a {% if page.lab_page == 'publication' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/publication/' | relative_url }}">
-        <img src="{{ '/assets/lab/icons/publication.svg' | relative_url }}" alt=""><span class="lab-nav__label">Publication</span>
-      </a>
-      <a {% if page.lab_page == 'opportunities' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/opportunities/' | relative_url }}">
-        <img src="{{ '/assets/lab/icons/opportunities.svg' | relative_url }}" alt=""><span class="lab-nav__label">Opportunities</span>
-      </a>
-      <a {% if page.lab_page == 'about' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/about/' | relative_url }}">
-        <img src="{{ '/assets/lab/icons/about.svg' | relative_url }}" alt=""><span class="lab-nav__label">About</span>
-      </a>
-      {% include lab/theme-toggle.html %}
-    </nav>
+    <a class="lab-wordmark" href="{{ '/lab/' | relative_url }}" aria-label="CyberPUNK Lab home">Cyber<span>PUNK</span> Lab</a>
+    <nav class="lab-nav" aria-label="Lab navigation">{{ lab_links }}</nav>
     <details class="lab-mobile-nav">
-      <summary class="lab-mobile-nav__summary" aria-label="Open lab navigation">
-        <span class="lab-mobile-current">{{ lab_current_label }}</span>
-        <span class="lab-mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <summary class="lab-mobile-nav__summary" aria-label="{{ page.title | escape }} · Lab navigation">
+        <span class="lab-mobile-current">{{ page.title | escape }}</span>
+        <span class="lab-mobile-menu-icon" aria-hidden="true"><span></span></span>
       </summary>
-      <nav id="lab-mobile-nav-menu" class="lab-mobile-nav__menu" aria-label="Mobile lab navigation">
-        <a {% if page.lab_page == 'home' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/' | relative_url }}"><span class="lab-mobile-nav__label">Home</span></a>
-        <a {% if page.lab_page == 'news' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/news/' | relative_url }}"><span class="lab-mobile-nav__label">News</span></a>
-        <a {% if page.lab_page == 'team' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/team/' | relative_url }}"><span class="lab-mobile-nav__label">Team</span></a>
-        <a {% if page.lab_page == 'publication' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/publication/' | relative_url }}"><span class="lab-mobile-nav__label">Publication</span></a>
-        <a {% if page.lab_page == 'opportunities' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/opportunities/' | relative_url }}"><span class="lab-mobile-nav__label">Opportunities</span></a>
-        <a {% if page.lab_page == 'about' %}class="is-active" aria-current="page"{% endif %} href="{{ '/lab/about/' | relative_url }}"><span class="lab-mobile-nav__label">About</span></a>
-        {% include lab/theme-toggle.html %}
-      </nav>
+      <nav class="lab-mobile-nav__menu" aria-label="Mobile lab navigation">{{ lab_links }}</nav>
     </details>
   </div>
 </header>
