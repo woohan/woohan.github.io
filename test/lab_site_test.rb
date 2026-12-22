@@ -510,6 +510,24 @@ class LabSiteTest < Minitest::Test
     assert_equal ["/assets/lab/previews/sky-base.webp"], preload.map { |link| link["href"] }
   end
 
+  def test_wide_scenes_extend_the_background_without_loading_extra_art_on_phones
+    home = source("assets/lab/workshop.css")
+    sections = source("assets/lab/sections.css")
+    refute_match(/#tower\s*\{[^}]*max-width:/, home)
+    refute_match(/\.lab-page-heading\s*\{[^}]*max-width:/, sections)
+
+    common = %w[previews/outskirts.webp previews/canyon.webp east-wing.svg]
+    {home => common + %w[parapet.svg service-bays.svg], sections => common}.each do |css, files|
+      normal, wide = css.split("@media (width > 1920px)", 2)
+      refute_nil wide
+      files.each do |file|
+        assert ROOT.join("assets/lab", file).file?, file
+        refute_includes normal, file
+        assert_includes wide, "url(#{file})"
+      end
+    end
+  end
+
   def test_full_news_dates_and_media
     items = data("_data/lab/news.yml").select { |item| item.fetch("date") >= "2025-01" }
     rows = page("news").css(".lab-news-row")

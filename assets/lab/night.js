@@ -107,10 +107,12 @@
       opacity(el,value*.23);
     });
   }
-  function aircraft(dt){
+  function aircraft(dt,stage){
+    // Leave and re-enter beyond the *visible* skyline on wide displays.
+    const west=stage ? max(0,stage.x/stage.scale) : 0;
     const pass=age('pass')/12;
     $('airliner').style.display=pass>1?'none':'';
-    if(pass<1) move($('airliner'),pos(moonX+740-pass*1700,155+pass*43)+' scale(-.82 .82)');
+    if(pass<1) move($('airliner'),pos(moonX+740-pass*max(1700,1060+west),155+pass*43)+' scale(-.82 .82)');
     for(const rotor of rotors){
       const u=t-rotor.boost;
       const accelerated=ease(u/.53)*(1-ease((u-1.4)/2.5));
@@ -123,7 +125,7 @@
     if(f>=1) return {watch:false};
     // Brake briefly to survey the roof. Keep the rotors turning while hovering.
     const k=.55*ease(f/.46)+.45*ease((f-.54)/.46);
-    const x=direction===1?-103+1020*k:917-1020*k;
+    const x=917-(1020+west)*(direction===1?1-k:k);
     const y=221-83*pulse((t-dodge)/1.7)-68*sin(PI*k)+10*sin(t*2.1)+(landing?65*ease((f-.73)/.26):0);
     opacity($('drone'),clamp((917-x)/97));
     move($('drone'),pos(x,y)+' rotate('+(direction*(7*sin(PI*k*2)+2*sin(t*1.6)))+') scale(.75)');
@@ -376,7 +378,7 @@
     }
     // On a short screen the cat and the aircraft may never be visible together.
     const skyVisible=!stage || nightTop+stage.y+300*stage.scale>stage.header;
-    const drone=skyVisible ? aircraft(dt) : {watch:false};
+    const drone=skyVisible ? aircraft(dt,stage) : {watch:false};
     if(!stage || nightTop+stage.catTop<stage.vh) cat(dt,drone,stage?.trainX || 0);
   }
   function active(){

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 1800" preserveAspectRatio="none">
+  <!-- Steel service bays on the return of the lab. Eye level is just
+       below the parapet. Seams meet the vanishing point to the right. -->
+  <defs>
+    <linearGradient id="wall">
+      <stop stop-color="#04101b"/><stop offset=".12" stop-color="#0a2134"/>
+      <stop offset=".3" stop-color="#02111d"/><stop offset=".84" stop-color="#091f32"/>
+      <stop offset="1" stop-color="#0d273e"/>
+    </linearGradient>
+    <linearGradient id="post">
+      <stop stop-color="#03101d"/><stop offset=".25" stop-color="#274053"/>
+      <stop offset=".43" stop-color="#091622"/><stop offset=".89" stop-color="#020911"/>
+      <stop offset="1" stop-color="#1b2e43"/>
+    </linearGradient>
+    <linearGradient id="glazing" x2=".4" y2="1">
+      <stop stop-color="#031220"/><stop offset=".48" stop-color="#124061"/>
+      <stop offset=".68" stop-color="#0c223a"/><stop offset="1" stop-color="#050f1f"/>
+    </linearGradient>
+    <pattern id="sill" width="23" height="284" patternUnits="userSpaceOnUse">
+      <path d="M1 0H23V284H1Z" fill="#051426" stroke="#071322" stroke-width="3"/>
+      <path d="M2 1H23" stroke="#25445b"/>
+      <path d="M6 14V28 M6 113V152M18 163V221" stroke="#1c354d" stroke-width=".75"/>
+    </pattern>
+    <g id="duct">
+      <path d="M0 0H20V1800H0Z" fill="url(#post)"/>
+      <path d="M-3 208H24V228H-3ZM-2 458H23V480H-2ZM-3 1451H24V1474H-3Z" fill="#040d15" stroke="#142733" stroke-width="3"/>
+      <path d="M-2 209H22M-2 459H22M-2 1452H22" stroke="#416483"/>
+    </g>
+  </defs>
+  <path d="M0 0H174V1800H0Z" fill="url(#wall)"/>
+  <path d="M19 0H166V1800H19Z" fill="url(#sill)" opacity=".4"/>
+  <path d="M0 9L171 65V99L0 44Z" fill="#020913"/>
+  <path d="M0 4L174 60" stroke="#315673" stroke-width="3"/>
+  <path d="M0 7L174 63" stroke="#08192a" stroke-width="9"/>
+  <path d="M20 137L144 159V496L20 620Z" fill="url(#glazing)" stroke="#020b13" stroke-width="10"/>
+  <path d="M34 165L120 176M77 195L124 198M52 485L120 433" stroke="#307688" fill="none" stroke-width="4"/>
+  <path d="M25 433L55 415V455L25 476ZM70 408L89 396V434L70 443ZM96 392L109 385V418L96 427Z" fill="#e4ae6a" opacity=".42"/>
+  <path d="M65 230L146 270V360L65 320Z" fill="#85c3df" opacity=".05"/>
+  <path d="M20 316L148 275M20 503L146 406M55 149V602M88 151V581M116 154V556" stroke="#030e18" stroke-width="7"/>
+  <path d="M20 320L148 279M20 508L146 411M51 144V589M84 154V551M112 158V539" stroke="#275065" stroke-width="1.4"/>
+  <path d="M0 647L184 447V485L0 709" fill="#041323"/>
+  <path d="M0 647L184 447" stroke="#315369" stroke-width="3"/>
+  <path d="M0 1289L176 809V813L0 1320ZM0 1411L176 873V888L0 1450ZM0 1543L176 954V998L0 1615Z" fill="#020b12"/>
+  <path d="M0 1289L176 809M0 1411L176 873M0 1543L176 954" stroke="#234459" stroke-width="2"/>
+  <path d="M7 0V1800M18 0V1800" stroke="#010a14" stroke-width="7"/>
+  <path d="M17 0V1800" stroke="#253749" stroke-width="2"/>
+  <use href="#duct" x="143"/><use href="#duct" x="167"/>
+  <path d="M181 83H202V1800M183 315H206M182 549H206M181 1429H207" fill="none" stroke="#030c16" stroke-width="6"/>
+  <path d="M188 81H204V1800" stroke="#225079" fill="none"/>
+</svg>

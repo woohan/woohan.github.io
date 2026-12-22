@@ -1,4 +1,4 @@
-.night { position:relative; margin:0 auto; max-width:2200px; }
+.night { position:relative; }
 .night svg { display:block; width:100%; }
 .night [role=button] { cursor:pointer; outline:none; }
 .night [role=button]:focus-visible { filter:drop-shadow(0 0 6px white); }
@@ -9,8 +9,15 @@
   --studio:url(previews/studio.webp);
   --ledge:url(previews/ledge.webp);
   --facade:url(previews/facade-lower.webp);
-  max-width:1920px; margin:auto; isolation:isolate; position:relative; overflow:clip;
+  isolation:isolate; position:relative; overflow:clip;
   container-type:inline-size; color:#c1cdd2;
+}
+/* The artwork and all four screens share one camera. Only the camera has
+   a maximum width. The city, weather and railway span the entire window. */
+#roof,#floors {
+  max-width:1920px;
+  margin-inline:auto;
+  container-type:inline-size;
 }
 @media(max-width:760px) {
   #tower {
@@ -608,4 +615,63 @@
 @media(max-width: 620px) {
   .lab-site .lab-visitor-strip__inner {grid-template-columns:1fr; justify-items:center}
   .lab-site .lab-visitor-strip__map {width:100%}
+}
+/* Extra field of view outside the 1920px camera. A single still of the
+   outskirts provides the two different horizons. Only its outer ends show. */
+@media (width > 1920px) {
+  #tower {
+    --beyond: url(previews/outskirts.webp);
+    --wing: max(0px, 50vw - 960px);
+  }
+  #roof {overflow:visible}
+  #roof::before, .sky::before, #floors::before, #floors::after {
+    content:"";
+    position:absolute;top:0;bottom:0;
+    width:calc(var(--wing) + 2px);
+    background-repeat:no-repeat;
+    pointer-events:none;
+  }
+  #roof::before,.sky::before {
+    background-image:
+      var(--building), linear-gradient(#07172975,#01142590), var(--ledge),
+      var(--beyond);
+    background-size:
+      auto var(--height),100% 9.91%,1920px 9.91%,max(100%,3111px) 90.17%;
+    background-color:#051727;
+  }
+  #roof::before {
+    right:calc(100% - 1px);
+    --building:url(parapet.svg);--height:26.38%;
+    background-position:right bottom 5.2cqw, bottom, right bottom, right top;
+  }
+  .sky::before {
+    left:calc(100% - 1px);
+    --building:url(east-wing.svg);--height:90.13%;
+    background-position:left top, bottom, left bottom, left top;
+  }
+  #tower #midnight {overflow:visible}
+  #roof::after {inset-inline:calc(-1 * var(--wing))}
+  #floors {--canyon:url(previews/canyon.webp)}
+  .lab-stream #floors:not(:has(.ready)) {--canyon:none}
+  #floors::before,#floors::after {
+    background:
+      linear-gradient(#030c1a 0,#08162b13 4%,#02122a26 25%,#06142255 42%,#04142411 63%,transparent 86%,var(--lab-night)),
+      var(--return,none) left top / 210px 100% no-repeat,
+      var(--canyon) var(--side) center / auto 100% no-repeat,
+      #041120;
+  }
+  #floors::before {
+    width:calc(var(--wing) + 155px);
+    right:calc(100% - 154px);--side:right;z-index:1;
+    mask-image:linear-gradient(90deg,#000 calc(100% - 139px),transparent);
+  }
+  #floors::after {
+    left:calc(100% - 1px);--side:left;z-index:-1;
+    --return:url(service-bays.svg);
+  }
+  #railway {
+    margin-inline:calc(-1 * var(--wing));z-index:2;
+    display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+    max-height:clamp(720px,65vh,940px);
+  }
 }

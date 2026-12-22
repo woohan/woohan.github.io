@@ -37,7 +37,7 @@
   }
   addEventListener('scroll',scroll,{passive:true});
   const rail=find('#railway'),train=find('#express');
-  const signal=find('.rail-signal'), farCity=find('.rail-city');
+  const signal=find('.rail-signal'), farCity=find('.rail-city'), track=find('.viaduct');
   // Positions of the two exposed steel edges in the 1600-unit viaduct.
   const piers=Array.from(rail.querySelectorAll('.pier-light'),(light,i)=>({
     light, edge:(i===0 ? 94 : 1343)/1600, brightness:0
@@ -75,9 +75,11 @@
     const x=still ? -.40 : -1.16+1.91*clamp(crossing/journey);
     train.style.transform='translate3d('+(x*100)+'%,0,0)';
     const nose=x+1;
-    stage.trainX=1728*project(nose);
+    const headlight=project(nose);
+    // The train crosses the whole window. The cat sees it in roof coordinates.
+    if(stage.scale) stage.trainX=(stage.trackLeft+stage.trackWidth*headlight-stage.x)/stage.scale;
     for(const pier of piers){
-      const distance=pier.edge-stage.trainX/1728;
+      const distance=pier.edge-headlight;
       const brightness=Math.round(80*ease(1-Math.abs(distance)/(distance>0 ? .17 : .045)));
       if(pier.brightness!==brightness){
         pier.brightness=brightness;
@@ -85,7 +87,7 @@
       }
     }
     // Keep the moving button out of tab order until it clears the phone crop.
-    const tab=still || (project(nose)>trackCrop+.06 && project(x)<.94-trackCrop) ? 0 : -1;
+    const tab=still || (headlight>trackCrop+.06 && project(x)<.94-trackCrop) ? 0 : -1;
     if(train.tabIndex!==tab) train.tabIndex=tab;
     const occupied=!still && crossing>=0 && crossing<journey;
     if(occupied!==signal.hasAttribute('aria-disabled')){
@@ -227,17 +229,20 @@
   }
   function measureLights(){
     const bounds=tower.getBoundingClientRect();
+    const roofBox=roof.getBoundingClientRect();
+    const trackBox=track.getBoundingClientRect();
     const skyBox=sky.getBoundingClientRect();
     const catBox=foreground.getBoundingClientRect();
-    trackCrop=.5*(1-bounds.width/Math.max(640,bounds.width));
+    trackCrop=.5*(1-bounds.width/trackBox.width);
     nightHeight=bounds.height;
     nightTop=bounds.top;
     Object.assign(stage,{
-      origin:bounds.top+window.scrollY,left:bounds.left,width:bounds.width,
+      origin:bounds.top+window.scrollY,width:roofBox.width,
       track:rail.getBoundingClientRect().top-bounds.top,
+      trackLeft:trackBox.left,trackWidth:trackBox.width,
       x:skyBox.left,y:skyBox.top-bounds.top,scale:skyBox.width/1728,
       catTop:catBox.top-bounds.top,header:header.offsetHeight,
-      ledge:roof.getBoundingClientRect().bottom-bounds.top,
+      ledge:roofBox.bottom-bounds.top,
       cat:cat.getScreenCTM()?.inverse(),measuredAt:bounds.top
     });
     for(const light of screens){
@@ -309,10 +314,10 @@
       // Each impact expands and fades once, then moves to a new location.
       const cycle=now*(.0008+.0006*(i*.57%1))+i*.37;
       const q=cycle%1, seed=i+Math.floor(cycle)*.71;
-      const x=stage.left+(seed*.618%1)*stage.width;
+      const x=(seed*.618%1)*stage.vw;
       const y=edge-(.02+.024*(seed*.31%1))*stage.width;
       const u=(x-stage.x)/stage.scale;
-      ctx.strokeStyle=u<932?'#ffce83':neon[u<1201?0:u<1474?1:2];
+      ctx.strokeStyle=u<0 || u>1728?'#6ab0dc':u<932?'#ffce83':neon[u<1201?0:u<1474?1:2];
       ctx.globalAlpha=.42*(1-q)*(1-q);
       ctx.beginPath();
       ctx.ellipse(x,y,q*radius,q*radius*.145,0,0,Math.PI*2);
@@ -328,7 +333,7 @@
     ctx.clearRect(0,0,w,h);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(stage.left,nightTop,stage.width,nightHeight);
+    ctx.rect(0,nightTop,w,nightHeight);
     ctx.clip();
     const gust=Math.sin(now*.00037),wind=.16+.045*gust;
     const count=Math.round(drops.length*density);
